@@ -1,0 +1,22 @@
+# Secrets & local environment
+.env
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Runtime SQLite database, backups & uploaded media (auto-generated on startup)
+data/prosnobd.db
+data/prosnobd.db-wal
+data/prosnobd.db-shm
+data/backups/
+data/protected_pdfs/
+data/protected_videos/
+data/uploads/
+
+# OS / Editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
