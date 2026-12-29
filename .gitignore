@@ -1,10 +1,9 @@
 # Secrets & local environment
 .env
 
-# Python cache
-__pycache__/
-*.pyc
-*.pyo
+# Node.js dependencies
+node_modules/
+npm-debug.log*
 
 # Runtime SQLite database, backups & uploaded media (auto-generated on startup)
 data/prosnobd.db

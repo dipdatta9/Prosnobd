@@ -1,8 +1,12 @@
 @echo off
-title prosnobd Educational Portal Server
+title prosnobd Educational Portal Server (Node.js)
 cd /d "%~dp0"
-set PYTHON_EXE=%LOCALAPPDATA%\Python\pythoncore-3.14-64\python.exe
-if not exist "%PYTHON_EXE%" set PYTHON_EXE=python
-echo Starting prosnobd on http://127.0.0.1:8080 ...
-"%PYTHON_EXE%" app.py
+where node >nul 2>&1
+if errorlevel 1 (
+  echo Node.js 20+ LTS is required. Download from https://nodejs.org/
+  pause
+  exit /b 1
+)
+echo Starting prosnobd Node.js server on http://127.0.0.1:8080 ...
+node server.js
 pause

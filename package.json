@@ -1,0 +1,34 @@
+{
+  "name": "prosnobd",
+  "version": "2.0.0",
+  "description": "prosnobd (www.prosnobd.com) — Mobile-First Bangladeshi Exam, Question Bank, Protected View-Only PDF, Live OMR Mock Test & Career Course Portal (Node.js + Supabase)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node tests_verify.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.1"
+  },
+  "optionalDependencies": {
+    "better-sqlite3": "^11.8.1"
+  },
+  "keywords": [
+    "prosnobd",
+    "bangladesh",
+    "education",
+    "bcs",
+    "ssc",
+    "hsc",
+    "university-admission",
+    "mock-test",
+    "supabase",
+    "nodejs"
+  ],
+  "license": "UNLICENSED",
+  "private": true
+}
