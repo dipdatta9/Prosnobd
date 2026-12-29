@@ -231,6 +231,21 @@ function createServer() {
 
     try {
       if (req.method === "GET") {
+        const rawLow = String(req.url || "").toLowerCase();
+        const pathLow = reqPath.toLowerCase();
+        if (
+          !pathLow.startsWith("/api/") &&
+          (rawLow.includes("..") ||
+            pathLow.includes("protected_pdfs") ||
+            pathLow.includes("protected_videos") ||
+            pathLow.endsWith(".pdf") ||
+            pathLow.endsWith(".mp4") ||
+            pathLow.endsWith(".webm") ||
+            pathLow.endsWith(".mov") ||
+            pathLow.endsWith(".mkv"))
+        ) {
+          return ctx.sendJson(403, { error: "Direct protected media access is strictly forbidden." });
+        }
         if (reqPath.startsWith("/static/")) {
           return ctx.serveStaticFile(STATIC_DIR, reqPath.slice("/static/".length));
         }
