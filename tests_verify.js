@@ -7,6 +7,7 @@
  * Latest-Year-First PDF ordering, Private Course Video upload/streaming, Supabase schema/inquiries & Backups.
  */
 process.env.PROSNOBD_DISABLE_SUPABASE_SYNC = "1";
+process.env.PROSNOBD_NO_AUTOSTART = "1";
 
 const assert = require("node:assert/strict");
 const fs = require("node:fs");

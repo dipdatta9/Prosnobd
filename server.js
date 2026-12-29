@@ -213,8 +213,19 @@ function createRequestContext(req, res) {
   };
 }
 
+let _initialized = false;
+
+function ensureInitialized() {
+  if (_initialized) return;
+  fs.mkdirSync(PROTECTED_VIDEO_DIR, { recursive: true });
+  ensureAllAssets();
+  initDb();
+  _initialized = true;
+}
+
 function createServer() {
   return http.createServer(async (req, res) => {
+    ensureInitialized();
     const ctx = createRequestContext(req, res);
     let urlObj;
     try {
@@ -373,31 +384,41 @@ function runBackgroundMaintenance() {
   } catch (_) {}
 }
 
-function main() {
-  fs.mkdirSync(PROTECTED_VIDEO_DIR, { recursive: true });
-  ensureAllAssets();
-  initDb();
-  runBackgroundMaintenance();
+function startServer() {
+  const port = process.env.PORT || 3000;
+  const server = createServer();
+  const onListening = () => {
+    const bst = nowBstParts();
+    console.log(`Server running on port ${port} (BST: ${bst.dateStr} ${bst.timeStr})`);
+  };
+
+  // Call listen() immediately (critical for Hostinger 3-second startup check)
+  if (process.env.HOST) {
+    server.listen(port, process.env.HOST, onListening);
+  } else {
+    server.listen(port, onListening);
+  }
+
+  // Initialize assets & DB right after binding, and schedule periodic maintenance
+  setImmediate(() => {
+    try {
+      ensureInitialized();
+    } catch (err) {
+      console.error("[prosnobd init error]", err);
+    }
+  });
+  const initMaint = setTimeout(runBackgroundMaintenance, 10000);
+  if (typeof initMaint.unref === "function") initMaint.unref();
   const timer = setInterval(runBackgroundMaintenance, 3600 * 1000);
   if (typeof timer.unref === "function") timer.unref();
-
-  const port = Number(process.env.PORT || DEFAULT_PORT || 3000);
-  const host = process.env.HOST || DEFAULT_HOST || "0.0.0.0";
-  const server = createServer();
-  server.listen(port, host, () => {
-    const bst = nowBstParts();
-    console.log(
-      `Server running on port ${port} (http://${host}:${port} | BST: ${bst.dateStr} ${bst.timeStr})`
-    );
-  });
 
   const shutdown = () => server.close(() => process.exit(0));
   process.on("SIGINT", shutdown);
   process.on("SIGTERM", shutdown);
+  return server;
 }
 
-if (require.main === module) {
-  main();
-}
+// Start directly without `if (require.main === module)` so Hostinger / Passenger loaders bind immediately
+const appServer = process.env.PROSNOBD_NO_AUTOSTART === "1" ? null : startServer();
 
-module.exports = { createServer, runBackgroundMaintenance };
+module.exports = { createServer, ensureInitialized, runBackgroundMaintenance, server: appServer };
