@@ -381,17 +381,19 @@ function main() {
   const timer = setInterval(runBackgroundMaintenance, 3600 * 1000);
   if (typeof timer.unref === "function") timer.unref();
 
+  const port = Number(process.env.PORT || DEFAULT_PORT || 3000);
+  const host = process.env.HOST || DEFAULT_HOST || "0.0.0.0";
   const server = createServer();
-  server.listen(DEFAULT_PORT, DEFAULT_HOST, () => {
+  server.listen(port, host, () => {
     const bst = nowBstParts();
     console.log(
-      `prosnobd Node.js server running at http://${DEFAULT_HOST}:${DEFAULT_PORT}  (BST: ${bst.dateStr} ${bst.timeStr})`
+      `Server running on port ${port} (http://${host}:${port} | BST: ${bst.dateStr} ${bst.timeStr})`
     );
   });
 
-  process.on("SIGINT", () => {
-    server.close(() => process.exit(0));
-  });
+  const shutdown = () => server.close(() => process.exit(0));
+  process.on("SIGINT", shutdown);
+  process.on("SIGTERM", shutdown);
 }
 
 if (require.main === module) {

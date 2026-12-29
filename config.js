@@ -54,8 +54,8 @@ const SITE_URL = "https://www.prosnobd.com";
 const DEFAULT_SUPPORT_EMAIL = "support@prosnobd.com";
 const DEFAULT_HELPLINE = "+880 1700-000999";
 const APP_SECRET = process.env.PROSNOBD_SECRET || "prosnobd-2026-secure-hmac-secret-key-bd-portal-v1";
-const DEFAULT_HOST = process.env.HOST || "127.0.0.1";
-const DEFAULT_PORT = Number(process.env.PORT || 8080);
+const DEFAULT_HOST = process.env.HOST || "0.0.0.0";
+const DEFAULT_PORT = Number(process.env.PORT || 3000);
 
 const MAIN_CATEGORIES = [
   {
