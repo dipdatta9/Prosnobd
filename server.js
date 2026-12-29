@@ -1,6 +1,6 @@
 "use strict";
 /**
- * prosnobd (www.prosnobd.com) — Full-Stack Node.js Web Application Server
+ * posnobd (www.posnobd.com) — Full-Stack Node.js Web Application Server
  * - Server-Side Rendered dynamic SEO & Open Graph metadata for every route
  * - Complete REST API for Students, Affiliates, Editors, and Admins
  * - Zero-download HMAC-signed PDF & private Video streaming (protected_pdfs never exposed publicly)
@@ -130,7 +130,7 @@ function createRequestContext(req, res) {
   function getSessionToken() {
     const auth = String(req.headers.authorization || "");
     if (auth.startsWith("Bearer ")) return auth.slice(7).trim();
-    return cookies.prosnobd_session || "";
+    return cookies.posnobd_session || "";
   }
 
   function getCurrentUser(conn) {
@@ -290,7 +290,7 @@ function createServer() {
               const settings = getSettings(conn);
               const cookieDays = Number(settings.affiliate_cookie_days || 30);
               const maxAge = cookieDays * 86400;
-              extraHeaders["Set-Cookie"] = `prosnobd_ref=${aff.ref_code}; Path=/; Max-Age=${maxAge}; SameSite=Lax`;
+              extraHeaders["Set-Cookie"] = `posnobd_ref=${aff.ref_code}; Path=/; Max-Age=${maxAge}; SameSite=Lax`;
             }
           }
           const meta = buildSeoMeta(conn, reqPath);
@@ -352,7 +352,7 @@ function createServer() {
 
       ctx.sendJson(405, { error: "Method not allowed" });
     } catch (err) {
-      console.error("[prosnobd server error]", req.method, reqPath, err);
+      console.error("[posnobd server error]", req.method, reqPath, err);
       if (!res.headersSent) {
         ctx.sendJson(500, { error: "Internal server error" });
       }
@@ -404,7 +404,7 @@ function startServer() {
     try {
       ensureInitialized();
     } catch (err) {
-      console.error("[prosnobd init error]", err);
+      console.error("[posnobd init error]", err);
     }
   });
   const initMaint = setTimeout(runBackgroundMaintenance, 10000);
@@ -419,6 +419,6 @@ function startServer() {
 }
 
 // Start directly without `if (require.main === module)` so Hostinger / Passenger loaders bind immediately
-const appServer = process.env.PROSNOBD_NO_AUTOSTART === "1" ? null : startServer();
+const appServer = (process.env.POSNOBD_NO_AUTOSTART === "1" || process.env.PROSNOBD_NO_AUTOSTART === "1") ? null : startServer();
 
 module.exports = { createServer, ensureInitialized, runBackgroundMaintenance, server: appServer };

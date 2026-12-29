@@ -39,7 +39,7 @@ const SUPABASE_SERVICE_ROLE_KEY = (process.env.SUPABASE_SERVICE_ROLE_KEY || "").
 const SUPABASE_PDF_BUCKET = (process.env.SUPABASE_PDF_BUCKET || "protected-pdfs").trim();
 
 const DATA_DIR = path.join(BASE_DIR, "data");
-const DB_PATH = path.join(DATA_DIR, "prosnobd.db");
+const DB_PATH = path.join(DATA_DIR, "posnobd.db");
 const PROTECTED_PDF_DIR = path.join(DATA_DIR, "protected_pdfs");
 const PROTECTED_VIDEO_DIR = path.join(DATA_DIR, "protected_videos");
 const UPLOAD_DIR = path.join(DATA_DIR, "uploads");
@@ -48,12 +48,12 @@ const STATIC_DIR = path.join(BASE_DIR, "static");
 const IMAGES_DIR = path.join(STATIC_DIR, "images");
 const CARDS_DIR = path.join(IMAGES_DIR, "cards");
 
-const SITE_NAME = "prosnobd";
-const SITE_DOMAIN = "www.prosnobd.com";
-const SITE_URL = "https://www.prosnobd.com";
-const DEFAULT_SUPPORT_EMAIL = "support@prosnobd.com";
+const SITE_NAME = "posnobd";
+const SITE_DOMAIN = "www.posnobd.com";
+const SITE_URL = "https://www.posnobd.com";
+const DEFAULT_SUPPORT_EMAIL = "support@posnobd.com";
 const DEFAULT_HELPLINE = "+880 1700-000999";
-const APP_SECRET = process.env.PROSNOBD_SECRET || "prosnobd-2026-secure-hmac-secret-key-bd-portal-v1";
+const APP_SECRET = process.env.POSNOBD_SECRET || process.env.PROSNOBD_SECRET || "posnobd-2026-secure-hmac-secret-key-bd-portal-v1";
 const DEFAULT_HOST = process.env.HOST || "0.0.0.0";
 const DEFAULT_PORT = Number(process.env.PORT || 3000);
 

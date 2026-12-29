@@ -6,6 +6,9 @@ node_modules/
 npm-debug.log*
 
 # Runtime SQLite database, backups & uploaded media (auto-generated on startup)
+data/posnobd.db
+data/posnobd.db-wal
+data/posnobd.db-shm
 data/prosnobd.db
 data/prosnobd.db-wal
 data/prosnobd.db-shm

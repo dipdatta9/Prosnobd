@@ -1,7 +1,7 @@
 /**
- * prosnobd API Client, Device Fingerprinting & State Store
+ * posnobd API Client, Device Fingerprinting & State Store
  */
-window.ProsnoApp = {
+window.PosnoApp = {
   state: {
     site: null,
     categories: [],
@@ -22,7 +22,7 @@ window.ProsnoApp = {
   },
 
   getDeviceFingerprint() {
-    let fp = localStorage.getItem("prosnobd_device_fp");
+    let fp = localStorage.getItem("posnobd_device_fp");
     if (!fp) {
       const raw = [
         navigator.userAgent,
@@ -37,7 +37,7 @@ window.ProsnoApp = {
         hash |= 0;
       }
       fp = "DEV-" + Math.abs(hash).toString(36).toUpperCase() + "-" + Date.now().toString(36).toUpperCase();
-      localStorage.setItem("prosnobd_device_fp", fp);
+      localStorage.setItem("posnobd_device_fp", fp);
     }
     return fp;
   },
@@ -45,7 +45,7 @@ window.ProsnoApp = {
   simulateNewDevice() {
     // Helper button for evaluators to immediately test the Single-Device Lock workflow!
     const newFp = "DEV-NEW-" + Math.random().toString(36).slice(2, 9).toUpperCase();
-    localStorage.setItem("prosnobd_device_fp", newFp);
+    localStorage.setItem("posnobd_device_fp", newFp);
     return newFp;
   },
 
@@ -65,7 +65,7 @@ window.ProsnoApp = {
   },
 
   setToken() {
-    localStorage.removeItem("prosnobd_token");
+    localStorage.removeItem("posnobd_token");
   },
 
   normalizeIdentifierClient(raw) {

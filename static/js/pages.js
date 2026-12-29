@@ -1,8 +1,8 @@
 /**
- * prosnobd All Public, Student, Course, Mock Test OMR, Affiliate & Legal Pages + SPA Router
+ * posnobd All Public, Student, Course, Mock Test OMR, Affiliate & Legal Pages + SPA Router
  */
 (function () {
-  const App = window.ProsnoApp;
+  const App = window.PosnoApp;
   const UI = window.ProsnoUI;
   const esc = (s) => App.escape(s);
 
@@ -73,7 +73,7 @@
             ];
         const badgeText = isDailyRot
           ? `${item.category_badge} • ${item.rotation_mode === "pinned" ? "📌 Pinned" : "🔄 Daily BST"}`
-          : (item.category_badge || (isCourse ? "Career Course" : "prosnobd"));
+          : (item.category_badge || (isCourse ? "Career Course" : "posnobd"));
         const thumbTag = isCourse
           ? App.formatBDT(item.price)
           : (item.rotation_mode === "pinned" ? "📌 Pinned" : "🔄 Today's Pick");
@@ -129,7 +129,7 @@
       <section class="hero-banner">
         <div class="container hero-inner">
           <div class="hero-pill">🇧🇩 Bangladesh's View-Only Question Bank &amp; Live OMR Portal • ${esc(data.bst_date)} (${esc(data.bst_time)})</div>
-          <h1 class="hero-title">পরীক্ষার স্মার্ট প্রস্তুতি এখন এক প্ল্যাটফর্মে — prosnobd</h1>
+          <h1 class="hero-title">পরীক্ষার স্মার্ট প্রস্তুতি এখন এক প্ল্যাটফর্মে — posnobd</h1>
           <p class="hero-sub">
             Scholarship Exam (Class 5 &amp; 8), SSC, HSC, Admission Test, SSC &amp; HSC Test Paper, সকল ১০টি Govt. Job ক্যাটাগরি, ক্যারিয়ার কোর্স এবং লাইভ OMR মক টেস্ট—নিরাপদ ভিউ-অনলি PDF ও তাৎক্ষণিক অ্যাক্সেস।
           </p>
@@ -314,7 +314,7 @@
                style="width:130px;height:185px;object-fit:cover;border-radius:14px;margin:0 auto 14px;border:2px solid #22c55e;" />
           <span class="badge badge-amber" style="margin-bottom:8px;">★ ${esc(st.badge || "High Achiever")}</span>
           <p style="font-size:1rem;line-height:1.65;color:#f8fafc;max-width:460px;margin:6px auto 0;">
-            “${esc(st.achievement_quote || "prosnobd helped me stay consistent and achieve my exam goal!")}”
+            “${esc(st.achievement_quote || "posnobd helped me stay consistent and achieve my exam goal!")}”
           </p>
         </div>`;
       }
@@ -380,7 +380,7 @@
           <div class="section-header">
             <div>
               <h2 class="section-title">📄 Questions &amp; Protected View-Only PDFs</h2>
-              <p class="section-subtitle">All PDFs open strictly inside prosnobd's watermarked HTML5 canvas viewer (No Download / No Print)</p>
+              <p class="section-subtitle">All PDFs open strictly inside posnobd's watermarked HTML5 canvas viewer (No Download / No Print)</p>
             </div>
             <span class="badge badge-slate">${docs.length} Papers Available</span>
           </div>
@@ -598,7 +598,7 @@
           <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
             <label style="font-size:0.83rem;font-weight:700;color:var(--ink-700);">🏛️ Education Board:</label>
             <select class="form-control" style="width:auto;min-width:175px;padding:7px 10px;"
-                    onchange="ProsnoApp.navigate('/${level}/${grpSlug}/${activeYear}' + (this.value === 'All Boards' ? '' : '?board=' + encodeURIComponent(this.value)))">
+                    onchange="PosnoApp.navigate('/${level}/${grpSlug}/${activeYear}' + (this.value === 'All Boards' ? '' : '?board=' + encodeURIComponent(this.value)))">
               ${data.boards.map(b => `<option value="${esc(b)}" ${b === data.active_board ? "selected" : ""}>${esc(b)}</option>`).join("")}
             </select>
             <span class="badge badge-emerald">${esc(data.level_label)} ${esc(activeYear)} • ${totalDocs} Paper${totalDocs === 1 ? "" : "s"}</span>
@@ -716,7 +716,7 @@
           </div>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
             <select class="form-control" style="width:auto;min-width:130px;padding:7px 10px;"
-                    onchange="ProsnoApp.navigate('${esc(uni.route)}' + (this.value === 'All' ? '' : '?year=' + encodeURIComponent(this.value)))">
+                    onchange="PosnoApp.navigate('${esc(uni.route)}' + (this.value === 'All' ? '' : '?year=' + encodeURIComponent(this.value)))">
               <option value="All" ${data.active_year === "All" ? "selected" : ""}>All Sessions</option>
               ${data.years.map(y => `<option value="${esc(y)}" ${y === data.active_year ? "selected" : ""}>Session ${esc(y)}</option>`).join("")}
             </select>
@@ -1089,7 +1089,7 @@
           <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px;">
             <div style="max-width:680px;">
               <span class="badge badge-amber">🎓 ${courses.length} Career &amp; Job Preparation Courses</span>
-              <h1 style="margin:8px 0 6px;font-size:clamp(1.45rem,3.4vw,2.15rem);">prosnobd Skill &amp; Career Courses</h1>
+              <h1 style="margin:8px 0 6px;font-size:clamp(1.45rem,3.4vw,2.15rem);">posnobd Skill &amp; Career Courses</h1>
               <p style="margin:0;color:#cbd5e1;font-size:0.9rem;">
                 Interactive video lessons, live problem-solving classes, view-only PDF handbooks, and verified certificates. Click <strong>Learn More</strong> on any course to view its full syllabus and enroll.
               </p>
@@ -1147,7 +1147,7 @@
       const outcomes = (c.outcomes && c.outcomes.length) ? c.outcomes : [
         "Master core practical skills with real-world Bangladeshi job & exam projects",
         "Solve full past questions and timed model tests with step-by-step guidance",
-        "Earn a verifiable prosnobd Digital Certificate upon completing all lessons",
+        "Earn a verifiable posnobd Digital Certificate upon completing all lessons",
       ];
       const faqs = (c.faqs && c.faqs.length) ? c.faqs : [
         { q: "কোর্সটি কতদিন অ্যাক্সেস করতে পারব?", a: `ভর্তির তারিখ থেকে ${c.validity_label || "1 year"} পর্যন্ত সম্পূর্ণ কোর্স ও পিডিএফ অ্যাক্সেস থাকবে।` },
@@ -1249,7 +1249,7 @@
                 <div>
                   <strong style="font-size:1.02rem;display:block;">${esc(c.instructor)}</strong>
                   <div style="font-size:0.86rem;color:var(--brand-700);font-weight:700;">${esc(c.instructor_role || "Lead Instructor")}</div>
-                  <div style="font-size:0.82rem;color:var(--ink-500);">${esc(c.instructor_org || "prosnobd Academy")}</div>
+                  <div style="font-size:0.82rem;color:var(--ink-500);">${esc(c.instructor_org || "posnobd Academy")}</div>
                 </div>
               </div>
             </section>
@@ -1296,7 +1296,7 @@
               <details open><summary>Course Overview</summary><div class="acc-body">${esc(c.description)}</div></details>
               <details><summary>Who is this course for &amp; Prerequisites?</summary><div class="acc-body">Designed for Bangladeshi students and job seekers aiming to build practical career skills and exam readiness. No prior advanced background required.</div></details>
               <details><summary>Expected Learning Outcomes</summary><div class="acc-body">${outcomes.map(o => `• ${esc(o)}`).join("<br/>")}</div></details>
-              <details><summary>Instructor Bio &amp; Mentorship</summary><div class="acc-body">${esc(c.instructor)} (${esc(c.instructor_role || "Senior Instructor")}, ${esc(c.instructor_org || "prosnobd Academy")}) brings real-world mentoring and structured problem-solving walkthroughs.</div></details>
+              <details><summary>Instructor Bio &amp; Mentorship</summary><div class="acc-body">${esc(c.instructor)} (${esc(c.instructor_role || "Senior Instructor")}, ${esc(c.instructor_org || "posnobd Academy")}) brings real-world mentoring and structured problem-solving walkthroughs.</div></details>
               <details><summary>Final Words &amp; Support</summary><div class="acc-body">Once enrolled, you are redirected straight back here with every video lesson and view-only PDF handbook unlocked immediately.</div></details>
             </section>
             ${UI.renderAdSlot("course-after-details")}
@@ -1342,11 +1342,11 @@
               <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;align-items:center;">
                 <ul class="split-bullets" style="font-size:0.86rem;gap:8px;">
                   <li><span class="chk">✓</span><span>Add directly to your CV &amp; LinkedIn profile</span></li>
-                  <li><span class="chk">✓</span><span>Unique Certificate ID verifiable on Prosnobd Verify Certificate portal</span></li>
+                  <li><span class="chk">✓</span><span>Unique Certificate ID verifiable on Posnobd Verify Certificate portal</span></li>
                   <li><span class="chk">✓</span><span>Auto-issued when all course modules are marked complete</span></li>
                 </ul>
                 <div class="cert-preview-card">
-                  <div style="font-size:0.72rem;letter-spacing:0.12em;color:#fbbf24;font-weight:800;">PROSNOBD OFFICIAL CERTIFICATE</div>
+                  <div style="font-size:0.72rem;letter-spacing:0.12em;color:#fbbf24;font-weight:800;">POSNOBD OFFICIAL CERTIFICATE</div>
                   <div style="font-size:1rem;font-weight:900;margin:6px 0;">${esc(c.title)}</div>
                   <div style="font-size:0.76rem;color:#cbd5e1;">Awarded to Enrolled Graduate • Verified Digital Credential</div>
                   ${c.certificate_earned ? `<div class="badge badge-amber" style="margin-top:8px;">🎉 Earned by You!</div>` : ""}
@@ -1432,7 +1432,7 @@
             <div class="panel" style="background:#f8fafc;padding:12px 14px;font-size:0.83rem;">
               <div style="font-weight:800;color:var(--ink-900);margin-bottom:3px;">📞 Need Help with Enrollment?</div>
               <div style="color:var(--ink-600);">Call Helpline: <strong style="color:var(--brand-700);">${esc(site.helpline_number || "+880 1700-000999")}</strong></div>
-              <div style="color:var(--ink-500);font-size:0.78rem;">Email: ${esc(site.support_email || "support@prosnobd.com")}</div>
+              <div style="color:var(--ink-500);font-size:0.78rem;">Email: ${esc(site.support_email || "support@posnobd.com")}</div>
             </div>
           </aside>
         </div>
@@ -1472,7 +1472,7 @@
         <div class="modal-box" style="max-width:560px;">
           <button class="modal-close" onclick="document.getElementById('modal-root').innerHTML=''">✕</button>
           <span class="badge badge-emerald">💳 Step-by-Step Payment Walkthrough</span>
-          <h3 style="margin:6px 0 10px;">How to Enroll &amp; Pay on prosnobd</h3>
+          <h3 style="margin:6px 0 10px;">How to Enroll &amp; Pay on posnobd</h3>
           <ol style="margin:0 0 14px;padding-left:20px;line-height:1.8;font-size:0.88rem;color:var(--ink-700);">
             <li>Click the green <strong>Enroll Now</strong> button on the course page.</li>
             <li>Verify your Full Name (for your Certificate), Mobile Number, and Email.</li>
@@ -1532,7 +1532,7 @@
         return `
         <div class="container" style="padding:36px 14px;max-width:560px;text-align:center;">
           <div class="panel">
-            <span class="badge badge-emerald">📝 prosnobd Mock Test Portal</span>
+            <span class="badge badge-emerald">📝 posnobd Mock Test Portal</span>
             <h1 style="margin:8px 0 6px;font-size:1.5rem;">Choose a Mock Test Package to Continue</h1>
             <p style="color:var(--ink-600);font-size:0.88rem;margin:0 0 16px;">
               Select your desired Mock Test package or sign in to access the 3-Bar Multi-Option Mock Test Search Portal &amp; Live OMR Engine.
@@ -1733,7 +1733,7 @@
 
       const mt = data.mock_test;
       const qs = data.questions || [];
-      const lsKey = "prosnobd_omr_" + mt.slug;
+      const lsKey = "posnobd_omr_" + mt.slug;
       let saved = {};
       if (!isQuickQuiz) {
         try { saved = JSON.parse(localStorage.getItem(lsKey) || "{}"); } catch (_) {}
@@ -2224,7 +2224,7 @@
             <label class="form-label">Preferred Resolution</label>
             <select id="rf-pref" class="form-control">
               <option value="original_method">Original Payment Method (7–14 working days)</option>
-              <option value="voucher">prosnobd Voucher / Category Transfer</option>
+              <option value="voucher">posnobd Voucher / Category Transfer</option>
             </select>
           </div>
           <div class="form-group">
@@ -2298,10 +2298,10 @@
         ${this._renderAffiliateTabBar("register")}
 
         <div class="panel" style="background:linear-gradient(135deg,#022c22,#047857);color:#fff;border:none;padding:28px;">
-          <span class="badge badge-amber">🤝 prosnobd Affiliate Partner Program</span>
+          <span class="badge badge-amber">🤝 posnobd Affiliate Partner Program</span>
           <h1 style="margin:10px 0 8px;font-size:clamp(1.5rem,3.6vw,2.2rem);">Earn ${rate}% Commission on Every Sale via bKash &amp; Nagad</h1>
           <p style="margin:0 0 18px;max-width:720px;opacity:0.92;">
-            Promote prosnobd Courses, Mock Test Packages, and payable Question Bank Subscriptions on Facebook, YouTube, Telegram, WhatsApp, or your Coaching Center. Buyers get an instant checkout discount via your referral link or coupon!
+            Promote posnobd Courses, Mock Test Packages, and payable Question Bank Subscriptions on Facebook, YouTube, Telegram, WhatsApp, or your Coaching Center. Buyers get an instant checkout discount via your referral link or coupon!
           </p>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
             ${isApproved
@@ -2329,7 +2329,7 @@
             <div class="stat-card">
               <div class="stat-label" style="color:var(--brand-700);">Step 3</div>
               <div class="stat-val" style="font-size:1rem;">⏳ Pending Admin Review</div>
-              <small style="color:var(--ink-500);">Reviewed by prosnobd team within 24–48 hours</small>
+              <small style="color:var(--ink-500);">Reviewed by posnobd team within 24–48 hours</small>
             </div>
             <div class="stat-card">
               <div class="stat-label" style="color:var(--brand-700);">Step 4</div>
@@ -2399,7 +2399,7 @@
             <span class="badge badge-amber">STATUS: PENDING ADMIN REVIEW (24–48 HOURS)</span>
             <h1 style="margin:10px 0 6px;font-size:1.55rem;">Affiliate Application Submitted!</h1>
             <p style="color:var(--ink-600);font-size:0.9rem;max-width:520px;margin:0 auto 16px;">
-              Your application has been added to <strong>Admin Panel → Affiliates → Pending Applications</strong>. You will receive an automated Email/SMS as soon as prosnobd approves your account.
+              Your application has been added to <strong>Admin Panel → Affiliates → Pending Applications</strong>. You will receive an automated Email/SMS as soon as posnobd approves your account.
             </p>
             <div style="display:inline-grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:14px 20px;margin-bottom:18px;text-align:left;">
               <div>
@@ -2427,7 +2427,7 @@
 
         <div class="panel">
           <span class="badge badge-emerald">🤝 Step 1 &amp; 2 • Affiliate Registration Form</span>
-          <h1 style="margin:6px 0 4px;font-size:1.55rem;">Register as a prosnobd Affiliate Partner</h1>
+          <h1 style="margin:6px 0 4px;font-size:1.55rem;">Register as a posnobd Affiliate Partner</h1>
           <p style="margin:0 0 16px;font-size:0.86rem;color:var(--ink-500);">
             Earn <strong>${rate}% commission</strong> on net paid sales. Payouts are sent exclusively via <strong>bKash or Nagad</strong> (min BDT ${minPay}).
             ${u ? `<br/><span style="color:var(--brand-700);font-weight:700;">✓ Signed in as ${esc(u.full_name)} — your Name, Mobile &amp; Email are auto-filled and password fields are skipped.</span>` : ""}
@@ -2546,7 +2546,7 @@
           <div style="background:#fffbeb;border:1px solid #fcd34d;border-radius:10px;padding:12px 14px;margin:12px 0 16px;">
             <label style="display:flex;gap:10px;font-size:0.84rem;cursor:pointer;line-height:1.5;">
               <input id="af-c-terms" type="checkbox" style="margin-top:3px;" />
-              <span>I agree to the prosnobd <a href="/terms-and-conditions" target="_blank" style="text-decoration:underline;color:var(--brand-700);font-weight:700;">Terms &amp; Conditions</a>, <a href="/privacy-policy" target="_blank" style="text-decoration:underline;color:var(--brand-700);font-weight:700;">Privacy Policy</a>, and Affiliate Rules (no spam, no self-referrals, ${rate}% commission on net paid sales, commission reversed on refunds, BDT ${minPay} minimum payout).</span>
+              <span>I agree to the posnobd <a href="/terms-and-conditions" target="_blank" style="text-decoration:underline;color:var(--brand-700);font-weight:700;">Terms &amp; Conditions</a>, <a href="/privacy-policy" target="_blank" style="text-decoration:underline;color:var(--brand-700);font-weight:700;">Privacy Policy</a>, and Affiliate Rules (no spam, no self-referrals, ${rate}% commission on net paid sales, commission reversed on refunds, BDT ${minPay} minimum payout).</span>
             </label>
           </div>
 
@@ -2646,13 +2646,13 @@
               <strong>${notice.status === "pending" ? "⏳ Application Under Review" : `⚠️ Account ${esc((notice.status || "").toUpperCase())}`}</strong>
               ${notice.ref ? `<span style="margin-left:6px;font-family:monospace;">(${esc(notice.ref)})</span>` : ""}
               <div style="margin-top:4px;">${esc(notice.message)}</div>
-              ${notice.status !== "pending" ? `<div style="margin-top:6px;">Need help? Email <a href="mailto:support@prosnobd.com" style="text-decoration:underline;font-weight:700;color:inherit;">support@prosnobd.com</a></div>` : ""}
+              ${notice.status !== "pending" ? `<div style="margin-top:6px;">Need help? Email <a href="mailto:support@posnobd.com" style="text-decoration:underline;font-weight:700;color:inherit;">support@posnobd.com</a></div>` : ""}
             </div>` : ""}
 
           <form onsubmit="event.preventDefault(); ProsnoPages.submitAffiliateLogin();">
             <div class="form-group">
               <label class="form-label">Email Address or Registered Mobile Number</label>
-              <input id="afl-id" class="form-control" placeholder="affiliate@prosnobd.com or 01XXXXXXXXX" required />
+              <input id="afl-id" class="form-control" placeholder="affiliate@posnobd.com or 01XXXXXXXXX" required />
             </div>
             <div class="form-group">
               <label class="form-label">Password</label>
@@ -2733,7 +2733,7 @@
           <div class="panel" style="text-align:center;">
             <span class="badge badge-amber">Status: ${esc(d.status.toUpperCase())}</span>
             <h2 style="margin:10px 0 6px;">Affiliate Application Under Review</h2>
-            <p style="color:var(--ink-500);">Your referral code <strong>${esc(d.affiliate.ref_code)}</strong> will activate as soon as prosnobd Admin approves your application.</p>
+            <p style="color:var(--ink-500);">Your referral code <strong>${esc(d.affiliate.ref_code)}</strong> will activate as soon as posnobd Admin approves your application.</p>
           </div>
         </div>`;
       }
@@ -2777,7 +2777,7 @@
                 <small style="font-weight:700;color:var(--ink-500);">${esc(l.label)}</small>
                 <div style="display:flex;gap:6px;margin-top:2px;">
                   <input class="form-control" readonly value="${esc(l.url)}" style="font-size:0.8rem;" />
-                  <button class="btn btn-outline btn-sm" onclick="navigator.clipboard.writeText('${esc(l.url)}');ProsnoApp.toast('Link copied!','success')">Copy</button>
+                  <button class="btn btn-outline btn-sm" onclick="navigator.clipboard.writeText('${esc(l.url)}');PosnoApp.toast('Link copied!','success')">Copy</button>
                 </div>
               </div>
             `).join("")}
@@ -2804,8 +2804,8 @@
 
         <div class="panel" style="margin-bottom:10px;">
           <h3 style="margin:0 0 8px;">📣 Shareable Promotional Banner &amp; Captions</h3>
-          <img src="/static/images/prosnobd-ad-banner.png" alt="prosnobd Banner" style="border-radius:10px;max-height:100px;margin-bottom:10px;" />
-          <textarea class="form-control" rows="2" readonly>🔥 BCS, Bank, University Admission ও Career Course প্রস্তুতি নাও prosnobd-তে! আমার লিংক (${esc(baseRefUrl)}) অথবা কুপন কোড ${esc(aff.coupon_code || aff.ref_code)} ব্যবহার করে পাও স্পেশাল ডিসকাউন্ট!</textarea>
+          <img src="/static/images/posnobd-ad-banner.png" alt="posnobd Banner" style="border-radius:10px;max-height:100px;margin-bottom:10px;" />
+          <textarea class="form-control" rows="2" readonly>🔥 BCS, Bank, University Admission ও Career Course প্রস্তুতি নাও posnobd-তে! আমার লিংক (${esc(baseRefUrl)}) অথবা কুপন কোড ${esc(aff.coupon_code || aff.ref_code)} ব্যবহার করে পাও স্পেশাল ডিসকাউন্ট!</textarea>
         </div>
 
         ${UI.renderAdSlot("affiliate-dash-after-promo")}
@@ -2856,7 +2856,7 @@
       <div class="container" style="padding-top:20px;max-width:880px;">
         <div class="panel legal-prose">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
-            <span class="badge badge-emerald">Official Legal Document • prosnobd</span>
+            <span class="badge badge-emerald">Official Legal Document • posnobd</span>
             <small style="color:var(--ink-500);">Last updated: ${esc(data.page.updated_at.slice(0, 10))}</small>
           </div>
           ${data.page.rendered_html}
@@ -2876,8 +2876,8 @@
         <div class="auth-card">
           <div style="text-align:center;margin-bottom:18px;">
             <div style="display:inline-flex;align-items:center;gap:10px;margin-bottom:8px;">
-              <img src="/static/images/prosnobd-icon.jpg" alt="prosnobd" class="auth-brand-icon-img" />
-              <span style="font-size:1.55rem;font-weight:900;color:var(--brand-800);letter-spacing:-0.03em;">prosno<span style="color:var(--accent-500);">bd</span></span>
+              <img src="/static/images/posnobd-icon.jpg" alt="posnobd" class="auth-brand-icon-img" />
+              <span style="font-size:1.55rem;font-weight:900;color:var(--brand-800);letter-spacing:-0.03em;">posno<span style="color:var(--accent-500);">bd</span></span>
             </div>
             <h1 style="margin:0 0 4px;font-size:1.45rem;">Student Login</h1>
             <p style="margin:0;font-size:0.86rem;color:var(--ink-500);">Sign in with your Bangladeshi Mobile Number or Email</p>
@@ -2968,9 +2968,9 @@
         });
         await App.refreshBootstrap();
         App.toast(`Welcome back, ${res.full_name}!`, "success");
-        const pendingRaw = sessionStorage.getItem("prosnobd_pending_mock_pkg");
+        const pendingRaw = sessionStorage.getItem("posnobd_pending_mock_pkg");
         if (pendingRaw) {
-          sessionStorage.removeItem("prosnobd_pending_mock_pkg");
+          sessionStorage.removeItem("posnobd_pending_mock_pkg");
           try {
             const p = JSON.parse(pendingRaw);
             App.navigate(`/others/mock-test/search?category=${encodeURIComponent(p.slug)}`);
@@ -3010,7 +3010,7 @@
       <div class="auth-page-wrap">
         <div class="auth-card auth-card-wide">
           <div style="text-align:center;margin-bottom:18px;">
-            <span class="badge badge-emerald" style="margin-bottom:6px;">prosnobd Student Account</span>
+            <span class="badge badge-emerald" style="margin-bottom:6px;">posnobd Student Account</span>
             <h1 style="margin:0 0 4px;font-size:1.45rem;">Create Your Free Account</h1>
             <p style="margin:0;font-size:0.84rem;color:var(--ink-500);">Sign up in under a minute to access Question Banks, Mock Tests &amp; Courses</p>
           </div>
@@ -3088,7 +3088,7 @@
 
             <label style="display:flex;align-items:flex-start;gap:8px;font-size:0.82rem;margin:8px 0 14px;cursor:pointer;">
               <input id="reg-terms" type="checkbox" required style="margin-top:3px;" />
-              <span>I agree to the <a href="/terms-and-conditions" target="_blank" style="color:var(--brand-700);font-weight:700;text-decoration:underline;">Terms &amp; Conditions</a> and <a href="/privacy-policy" target="_blank" style="color:var(--brand-700);font-weight:700;text-decoration:underline;">Privacy Policy</a> of prosnobd.</span>
+              <span>I agree to the <a href="/terms-and-conditions" target="_blank" style="color:var(--brand-700);font-weight:700;text-decoration:underline;">Terms &amp; Conditions</a> and <a href="/privacy-policy" target="_blank" style="color:var(--brand-700);font-weight:700;text-decoration:underline;">Privacy Policy</a> of posnobd.</span>
             </label>
 
             <div id="stu-reg-err" style="display:none;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;padding:9px 12px;border-radius:10px;font-size:0.83rem;font-weight:600;margin-bottom:12px;"></div>
@@ -3165,9 +3165,9 @@
         });
         await App.refreshBootstrap();
         App.toast(res.message, "success");
-        const pendingRaw = sessionStorage.getItem("prosnobd_pending_mock_pkg");
+        const pendingRaw = sessionStorage.getItem("posnobd_pending_mock_pkg");
         if (pendingRaw) {
-          sessionStorage.removeItem("prosnobd_pending_mock_pkg");
+          sessionStorage.removeItem("posnobd_pending_mock_pkg");
           try {
             const p = JSON.parse(pendingRaw);
             App.navigate(`/others/mock-test/search?category=${encodeURIComponent(p.slug)}`);
@@ -3243,20 +3243,20 @@
       <div class="auth-admin-wrap">
         <div class="auth-admin-card">
           <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
-            <img src="/static/images/prosnobd-icon.jpg" alt="prosnobd" class="auth-brand-icon-img" style="width:46px;height:46px;" />
+            <img src="/static/images/posnobd-icon.jpg" alt="posnobd" class="auth-brand-icon-img" style="width:46px;height:46px;" />
             <div>
               <div style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.08em;color:#34d399;font-weight:800;">Restricted Console</div>
               <h1 style="margin:0;font-size:1.3rem;color:#fff;">Admin / Editor Sign In</h1>
             </div>
           </div>
           <p style="margin:0 0 18px;font-size:0.82rem;color:#94a3b8;">
-            Authorized prosnobd staff only. Protected by strict rate limiting, server-side role verification, and HttpOnly strict session cookies.
+            Authorized posnobd staff only. Protected by strict rate limiting, server-side role verification, and HttpOnly strict session cookies.
           </p>
 
           <form onsubmit="event.preventDefault(); ProsnoPages.submitAdminLogin();">
             <div class="form-group">
               <label class="form-label" for="adm-login-id">Admin Email or Phone</label>
-              <input id="adm-login-id" class="form-control" autocomplete="username" required placeholder="admin@prosnobd.com" />
+              <input id="adm-login-id" class="form-control" autocomplete="username" required placeholder="admin@posnobd.com" />
             </div>
             <div class="form-group">
               <label class="form-label" for="adm-login-pw">Password</label>
@@ -3310,7 +3310,7 @@
           <span class="badge badge-emerald">Official Verification</span>
           <h1 style="margin:6px 0 6px;font-size:1.5rem;">Affiliate Verification Portal</h1>
           <p style="margin:0 0 16px;font-size:0.86rem;color:var(--ink-500);">
-            Verify an official Prosnobd Affiliate Partner by entering their Referral Code (e.g., <code>FARHANA15</code>), Coupon Code (e.g., <code>PROSNO10</code>), or Mobile Number.
+            Verify an official Posnobd Affiliate Partner by entering their Referral Code (e.g., <code>FARHANA15</code>), Coupon Code (e.g., <code>POSNO10</code>), or Mobile Number.
           </p>
           <form onsubmit="event.preventDefault(); ProsnoPages.runAffiliateVerify();" style="display:flex;gap:8px;flex-wrap:wrap;">
             <input id="av-query" class="form-control" style="flex:1;min-width:200px;" placeholder="Enter Ref Code, Coupon, or 01XXXXXXXXX" required />
@@ -3352,10 +3352,10 @@
       return `
       <div class="container" style="padding:28px 14px;max-width:640px;">
         <div class="panel">
-          <span class="badge badge-royal">Prosnobd Credential Check</span>
+          <span class="badge badge-royal">Posnobd Credential Check</span>
           <h1 style="margin:6px 0 6px;font-size:1.5rem;">Verify Certificate</h1>
           <p style="margin:0 0 16px;font-size:0.86rem;color:var(--ink-500);">
-            Enter a Prosnobd Certificate ID (e.g., <code>PBD-CERT-1</code>) or the student's registered Bangladeshi mobile number to verify an issued Job Preparation Course Certificate.
+            Enter a Posnobd Certificate ID (e.g., <code>PBD-CERT-1</code>) or the student's registered Bangladeshi mobile number to verify an issued Job Preparation Course Certificate.
           </p>
           <form onsubmit="event.preventDefault(); ProsnoPages.runCertificateVerify();" style="display:flex;gap:8px;flex-wrap:wrap;">
             <input id="cv-query" class="form-control" style="flex:1;min-width:200px;" placeholder="Enter PBD-CERT-1 or 01XXXXXXXXX" required />
@@ -3379,7 +3379,7 @@
         }
         box.innerHTML = res.certificates.map(c => `
           <div style="padding:14px;border-radius:12px;background:#ecfdf5;border:1px solid #86efac;margin-bottom:10px;">
-            <span class="badge badge-emerald">🏆 AUTHENTIC PROSNOBD CERTIFICATE</span>
+            <span class="badge badge-emerald">🏆 AUTHENTIC POSNOBD CERTIFICATE</span>
             <h3 style="margin:8px 0 4px;">${esc(c.course_title)}</h3>
             <div style="font-size:0.86rem;color:var(--ink-700);">
               Recipient: <strong>${esc(c.student_name)}</strong> &nbsp;•&nbsp;
@@ -3480,9 +3480,9 @@
       return `
       <div class="container" style="padding-top:20px;max-width:860px;">
         <div class="panel" style="background:linear-gradient(135deg,#022c22,#047857);color:#fff;border:none;">
-          <span class="badge badge-amber">🤝 prosnobd Support Desk</span>
+          <span class="badge badge-amber">🤝 posnobd Support Desk</span>
           <h1 style="margin:8px 0 6px;font-size:clamp(1.45rem,3vw,2rem);">Contact &amp; Inquiry Portal</h1>
-          <p style="margin:0;opacity:0.92;font-size:0.92rem;">Email: <strong>${esc(site.support_email || "support@prosnobd.com")}</strong> • Every inquiry submitted below is saved directly to our backend for quick follow-up.</p>
+          <p style="margin:0;opacity:0.92;font-size:0.92rem;">Email: <strong>${esc(site.support_email || "support@posnobd.com")}</strong> • Every inquiry submitted below is saved directly to our backend for quick follow-up.</p>
         </div>
         ${this._renderInquiryFormCard("/contact")}
         ${UI.renderAdSlot("about-after-content")}
@@ -3494,11 +3494,11 @@
       return `
       <div class="container" style="padding-top:20px;max-width:860px;">
         <div class="panel legal-prose">
-          <h2>About prosnobd (www.prosnobd.com)</h2>
-          <p><strong>prosnobd</strong> is a mobile-first educational platform built specifically for students and job seekers across Bangladesh—from Primary &amp; Junior Scholarship and SSC/HSC Board Test Papers to University Admission, all 10 major Government Job sectors, practical Career Courses, and real-time OMR Mock Tests.</p>
+          <h2>About posnobd (www.posnobd.com)</h2>
+          <p><strong>posnobd</strong> is a mobile-first educational platform built specifically for students and job seekers across Bangladesh—from Primary &amp; Junior Scholarship and SSC/HSC Board Test Papers to University Admission, all 10 major Government Job sectors, practical Career Courses, and real-time OMR Mock Tests.</p>
           <p>Every study resource is protected with view-only HTML5 Canvas watermarking, single-device subscription licensing, and instant BDT gateway verification.</p>
           <h3>Contact Us</h3>
-          <p>Email: <strong>${esc(site.support_email || "support@prosnobd.com")}</strong></p>
+          <p>Email: <strong>${esc(site.support_email || "support@posnobd.com")}</strong></p>
         </div>
         ${this._renderInquiryFormCard("/about")}
         ${UI.renderAdSlot("about-after-content")}
@@ -3593,7 +3593,7 @@
           bodyHtml = await window.ProsnoAdmin.renderAdminPanel();
         }
       } else {
-        bodyHtml = `<div class="container" style="padding:48px 14px;text-align:center;"><div class="panel" style="max-width:460px;margin:0 auto;"><h2>Page Not Found</h2><a href="/" data-link="/" class="btn btn-primary">Return to prosnobd Home</a></div></div>`;
+        bodyHtml = `<div class="container" style="padding:48px 14px;text-align:center;"><div class="panel" style="max-width:460px;margin:0 auto;"><h2>Page Not Found</h2><a href="/" data-link="/" class="btn btn-primary">Return to posnobd Home</a></div></div>`;
       }
     } catch (err) {
       bodyHtml = `<div class="container" style="padding:36px 14px;"><div class="panel" style="border-color:#fca5a5;color:#991b1b;"><strong>Error:</strong> ${esc(err.message)}</div></div>`;
@@ -3642,7 +3642,7 @@
       await App.refreshBootstrap();
       await window.renderRoute();
     } catch (e) {
-      document.getElementById("app").innerHTML = `<div style="padding:30px;color:#b91c1c;">Failed to initialize prosnobd: ${esc(e.message)}</div>`;
+      document.getElementById("app").innerHTML = `<div style="padding:30px;color:#b91c1c;">Failed to initialize posnobd: ${esc(e.message)}</div>`;
     }
   });
 })();

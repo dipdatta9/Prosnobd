@@ -1,6 +1,6 @@
 "use strict";
 /**
- * Security helpers for prosnobd (Node.js):
+ * Security helpers for posnobd (Node.js):
  * - PBKDF2-HMAC-SHA256 password hashing (120,000 iterations, compatible with existing DB hashes)
  * - Cryptographically secure session tokens & 6-digit OTPs
  * - HMAC-SHA256 short-lived PDF & Video streaming tokens

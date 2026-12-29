@@ -1,6 +1,6 @@
 "use strict";
 /**
- * Supabase Storage Bridge for prosnobd ("protected-pdfs" private bucket) — Node.js
+ * Supabase Storage Bridge for posnobd ("protected-pdfs" private bucket) — Node.js
  * Uses Node.js built-in fetch() with SUPABASE_SERVICE_ROLE_KEY (server-side ONLY).
  * - Mirrors Admin/Editor uploaded PDFs directly into the private "protected-pdfs" bucket.
  * - Streams PDF bytes server-side for view-only canvas rendering (/api/pdf/stream/<token>)

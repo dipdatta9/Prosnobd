@@ -1,4 +1,4 @@
-# prosnobd (`www.prosnobd.com`) — Node.js Edition
+# posnobd (`www.posnobd.com`) — Node.js Edition
 
 Complete, high-performance, mobile-first educational web portal tailored for students and job seekers in Bangladesh, built on **Node.js** + **SQLite** + **Supabase** backend persistence.
 
@@ -46,10 +46,10 @@ npm test
 | Role | Login Path | Email | Password |
 |---|---|---|---|
 | **Main Admin (Owner)** | `/admin/login` | `dattada100@gmail.com` | `D+T12072026` |
-| **Main Admin (Demo)** | `/admin/login` | `admin@prosnobd.com` | `Admin@123` |
-| **Editor** | `/admin/login` | `editor@prosnobd.com` | `Editor@123` |
-| **Student** | `/login` | `student@prosnobd.com` | `Student@123` |
-| **Affiliate** | `/affiliate/login` | `affiliate@prosnobd.com` | `Affiliate@123` |
+| **Main Admin (Demo)** | `/admin/login` | `admin@posnobd.com` | `Admin@123` |
+| **Editor** | `/admin/login` | `editor@posnobd.com` | `Editor@123` |
+| **Student** | `/login` | `student@posnobd.com` | `Student@123` |
+| **Affiliate** | `/affiliate/login` | `affiliate@posnobd.com` | `Affiliate@123` |
 
 ## Key Implemented Capabilities
 - **Primary Menubar & Global Search**: Scholarship (Class 5 & 8), SSC, HSC, Admission Test (24 dedicated universities + campus carousels), Test Paper (SSC 25 + HSC 41 subjects × 4 Q&A sections), all 10 Govt. Job categories (232 dedicated pages), Others (10 Editable Courses + Live OMR Mock Test).

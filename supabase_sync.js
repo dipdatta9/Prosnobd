@@ -1,6 +1,6 @@
 "use strict";
 /**
- * Real-Time Supabase Backend Persistence for ALL prosnobd Forms & Inquiries (Node.js)
+ * Real-Time Supabase Backend Persistence for ALL posnobd Forms & Inquiries (Node.js)
  * Saves every website form submission & inquiry directly into the connected Supabase project:
  *   1. Student Sign-Up (/register)               -> public.student_signups + public.form_submissions
  *   2. Affiliate Registration (/affiliate/reg)   -> public.affiliate_applications + public.form_submissions
@@ -17,7 +17,7 @@ function activeKey() {
 }
 
 function isSyncEnabled() {
-  if (process.env.PROSNOBD_DISABLE_SUPABASE_SYNC === "1") return false;
+  if ((process.env.POSNOBD_DISABLE_SUPABASE_SYNC === "1" || process.env.PROSNOBD_DISABLE_SUPABASE_SYNC === "1")) return false;
   return Boolean(SUPABASE_URL && activeKey());
 }
 

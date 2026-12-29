@@ -1,8 +1,8 @@
 /**
- * prosnobd Reusable UI Components:
+ * posnobd Reusable UI Components:
  * - Global Header (Logo, Fast Global Search, Auth/Dashboard/Admin buttons, NO Language Toggle)
  * - Primary Menubar (Scholarship, Test Papers, University Admission, Govt. Job [10 Categories + Police], Others [Courses + Mock Test])
- * - Global Footer (About, Affiliate, Legal Pages, Contact support@prosnobd.com + Admin-editable helpline)
+ * - Global Footer (About, Affiliate, Legal Pages, Contact support@posnobd.com + Admin-editable helpline)
  * - Reusable Animated <AdSlot /> (excluded from modals, checkout gateways, active timed Mock Test OMR)
  * - Strict View-Only HTML5 Canvas PDF Viewer (zero download/print, blocked right-click/Ctrl+S/Ctrl+P, translucent user watermark)
  * - Private Signed Course Video Modal
@@ -10,7 +10,7 @@
  * - BDT Payment Checkout Gateway Modal (30% Subscriber Discount, Affiliate Coupon/Ref, Mandatory Subscription Notes + Terms Checkbox)
  */
 (function () {
-  const App = window.ProsnoApp;
+  const App = window.PosnoApp;
   const esc = (s) => App.escape(s);
 
   const GOVT_JOB_MENU = [
@@ -57,9 +57,9 @@
   ];
 
   window.ProsnoUI = {
-    BRAND_ICON_URL: "/static/images/prosnobd-icon.jpg",
+    BRAND_ICON_URL: "/static/images/posnobd-icon.jpg",
 
-    brandInline(label = "prosnobd") {
+    brandInline(label = "posnobd") {
       return `<span class="brand-inline"><img src="${this.BRAND_ICON_URL}" alt="" class="brand-inline-icon" /><span>${esc(label)}</span></span>`;
     },
 
@@ -70,13 +70,13 @@
       const nodes = [];
       let cur;
       while ((cur = walker.nextNode())) {
-        if (!cur.nodeValue || !/prosnobd/i.test(cur.nodeValue)) continue;
+        if (!cur.nodeValue || !/posnobd/i.test(cur.nodeValue)) continue;
         const p = cur.parentElement;
         if (!p || skipTags.has(p.tagName)) continue;
         if (p.closest(".brand-logo, .footer-brand-logo, .brand-inline, .no-brand-decorate")) continue;
         nodes.push(cur);
       }
-      const brandRe = /(^|[^a-zA-Z0-9@./_-])(prosnobd)(?![a-zA-Z0-9._-])/gi;
+      const brandRe = /(^|[^a-zA-Z0-9@./_-])(posnobd)(?![a-zA-Z0-9._-])/gi;
       nodes.forEach((textNode) => {
         const val = textNode.nodeValue;
         brandRe.lastIndex = 0;
@@ -138,8 +138,8 @@
         <div class="container">
           <div class="header-top">
             <a href="/" class="brand-logo" data-link="/">
-              <img src="${this.BRAND_ICON_URL}" alt="prosnobd icon" class="brand-icon-img" />
-              <span>prosno<span class="dot">bd</span></span>
+              <img src="${this.BRAND_ICON_URL}" alt="posnobd icon" class="brand-icon-img" />
+              <span>posno<span class="dot">bd</span></span>
             </a>
 
             <div class="global-search-wrap">
@@ -239,7 +239,7 @@
         if (it.action) {
           return `
           <button type="button" class="nav-dropdown-link" style="width:100%;text-align:left;background:transparent;border:none;cursor:pointer;"
-                  onclick="ProsnoApp.state.activeDropdown=null; const p=document.getElementById('nav-dropdown-popover'); if(p)p.remove(); ${it.action}">
+                  onclick="PosnoApp.state.activeDropdown=null; const p=document.getElementById('nav-dropdown-popover'); if(p)p.remove(); ${it.action}">
             ${esc(it.label)}
           </button>`;
         }
@@ -303,7 +303,7 @@
               box.innerHTML = `<div style="padding:14px;font-size:0.85rem;color:var(--ink-500);">No matching papers, jobs, or courses for "${esc(q)}".</div>`;
             } else {
               box.innerHTML = res.results.map(r => `
-                <div class="search-item" onclick="ProsnoApp.navigate('${esc(r.url)}')">
+                <div class="search-item" onclick="PosnoApp.navigate('${esc(r.url)}')">
                   <img src="${esc(r.image)}" alt="" />
                   <div style="flex:1;min-width:0;">
                     <div class="search-item-title">${esc(r.title)}</div>
@@ -328,15 +328,15 @@
       <footer class="site-footer">
         <div class="container">
           <div class="footer-grid-4">
-            <!-- Column 1: Colorful Prosnobd Logo + Download Our Mobile App + Store Badges -->
+            <!-- Column 1: Colorful Posnobd Logo + Download Our Mobile App + Store Badges -->
             <div>
-              <a href="/" data-link="/" class="footer-brand-logo" aria-label="Prosnobd Home">
-                <img src="${this.BRAND_ICON_URL}" alt="Prosnobd icon" class="footer-brand-icon-img" />
-                <span class="footer-brand-word">Prosnobd</span>
+              <a href="/" data-link="/" class="footer-brand-logo" aria-label="Posnobd Home">
+                <img src="${this.BRAND_ICON_URL}" alt="Posnobd icon" class="footer-brand-icon-img" />
+                <span class="footer-brand-word">Posnobd</span>
               </a>
               <p class="footer-app-heading">Download Our Mobile App</p>
               <div class="store-badges-row">
-                <a href="#download-google-play" class="store-badge-btn" onclick="event.preventDefault(); ProsnoApp.toast('Prosnobd Android App (Google Play) — Coming Soon!', 'info');" aria-label="Get it on Google Play">
+                <a href="#download-google-play" class="store-badge-btn" onclick="event.preventDefault(); PosnoApp.toast('Posnobd Android App (Google Play) — Coming Soon!', 'info');" aria-label="Get it on Google Play">
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                     <path d="M3.6 2.4c-.4.4-.6 1-.6 1.8v15.6c0 .8.2 1.4.6 1.8l.1.1 8.8-8.8v-.2L3.7 2.3l-.1.1z" fill="#38bdf8"/>
                     <path d="M15.4 15.8l-2.9-2.9v-.2l2.9-2.9.1.1 3.5 2c1 .6 1 1.5 0 2.1l-3.5 2-.1-.2z" fill="#fbbf24"/>
@@ -348,7 +348,7 @@
                     <strong>Google Play</strong>
                   </span>
                 </a>
-                <a href="#download-app-store" class="store-badge-btn" onclick="event.preventDefault(); ProsnoApp.toast('Prosnobd iOS App (App Store) — Coming Soon!', 'info');" aria-label="Download on the App Store">
+                <a href="#download-app-store" class="store-badge-btn" onclick="event.preventDefault(); PosnoApp.toast('Posnobd iOS App (App Store) — Coming Soon!', 'info');" aria-label="Download on the App Store">
                   <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.09-.52 2.72-1.3z"/>
                   </svg>
@@ -380,7 +380,7 @@
                 <li><a href="/others/courses" data-link="/others/courses">Job Preparation Courses</a></li>
                 <li><a href="/verify-certificate" data-link="/verify-certificate">Verify Certificate</a></li>
                 <li><a href="/contact" data-link="/contact">Contact &amp; Inquiry Form</a></li>
-                <li><a href="/about" data-link="/about">About Prosnobd</a></li>
+                <li><a href="/about" data-link="/about">About Posnobd</a></li>
               </ul>
             </div>
 
@@ -389,7 +389,7 @@
               <div class="footer-title">Keep up with us at</div>
               <div class="footer-email-row">
                 <span>📧 Email Us:</span>
-                <a href="mailto:support@prosnobd100.com">prosnobd100.com</a>
+                <a href="mailto:support@posnobd100.com">posnobd100.com</a>
               </div>
               <div class="social-icons-row">
                 <a href="https://facebook.com" target="_blank" rel="noopener" class="social-icon-btn fb" aria-label="Facebook" title="Facebook">
@@ -413,7 +413,7 @@
 
           <!-- Centered Bottom Copyright Bar -->
           <div class="footer-bottom-centered">
-            © ${this.brandInline("Prosnobd")}. All rights reserved.
+            © ${this.brandInline("Posnobd")}. All rights reserved.
           </div>
         </div>
       </footer>`;
@@ -426,14 +426,14 @@
       const slot = (App.state.ad_slots && App.state.ad_slots[slotId]) || null;
       const globalAd = (App.state.site && App.state.site.ad_global) || {
         mode: "default_brand",
-        image_url: "/static/images/prosnobd-ad-banner.png",
+        image_url: "/static/images/posnobd-ad-banner.png",
         link_url: "/others/courses",
         script_html: "",
       };
       if (slot && !slot.is_enabled) return "";
 
       const mode = (slot && slot.mode) || globalAd.mode || "default_brand";
-      const imgUrl = (slot && slot.image_url) || globalAd.image_url || "/static/images/prosnobd-ad-banner.png";
+      const imgUrl = (slot && slot.image_url) || globalAd.image_url || "/static/images/posnobd-ad-banner.png";
       const linkUrl = (slot && slot.link_url) || globalAd.link_url || "/others/courses";
       const scriptHtml = (slot && slot.script_html) || globalAd.script_html || "";
 
@@ -448,11 +448,11 @@
       const isInternal = linkUrl.startsWith("/");
       return `
       <div class="ad-slot-wrapper" data-ad-slot="${esc(slotId)}">
-        <div class="ad-slot-label">${mode === "custom_banner" ? "Sponsored Banner" : `${this.brandInline("prosnobd")} Featured`}</div>
+        <div class="ad-slot-label">${mode === "custom_banner" ? "Sponsored Banner" : `${this.brandInline("posnobd")} Featured`}</div>
         <a href="${esc(linkUrl)}" ${isInternal ? `data-link="${esc(linkUrl)}"` : `target="_blank" rel="noopener"`} class="ad-slot-frame">
           <div class="ad-slot-inner">
-            ${mode === "default_brand" ? `<div class="ad-brand-icon-overlay"><img src="${this.BRAND_ICON_URL}" alt="prosnobd" /></div>` : ""}
-            <img src="${esc(imgUrl)}" alt="prosnobd Advertisement Banner" loading="lazy" />
+            ${mode === "default_brand" ? `<div class="ad-brand-icon-overlay"><img src="${this.BRAND_ICON_URL}" alt="posnobd" /></div>` : ""}
+            <img src="${esc(imgUrl)}" alt="posnobd Advertisement Banner" loading="lazy" />
           </div>
         </a>
       </div>`;
@@ -514,7 +514,7 @@
         const k = (e.key || "").toLowerCase();
         if ((e.ctrlKey || e.metaKey) && ["s", "p", "u", "c"].includes(k)) {
           e.preventDefault();
-          App.toast("Download, Print, and Copy are disabled on prosnobd protected PDFs.", "error");
+          App.toast("Download, Print, and Copy are disabled on posnobd protected PDFs.", "error");
         }
       };
       window.addEventListener("keydown", keyBlocker, true);
@@ -633,7 +633,7 @@
             // Footer
             ctx.fillStyle = "#94a3b8";
             ctx.font = "12px 'Plus Jakarta Sans', sans-serif";
-            ctx.fillText(`Page ${p.page} • Protected View-Only Canvas Stream • www.prosnobd.com`, 36, 1005);
+            ctx.fillText(`Page ${p.page} • Protected View-Only Canvas Stream • www.posnobd.com`, 36, 1005);
 
             drawWatermarkOnCanvas(canvas, tokenData.watermark);
             const shield = document.createElement("div");
@@ -858,7 +858,7 @@
               </div>` : ""}
             ${quote.voucher_used > 0 ? `
               <div style="display:flex;justify-content:space-between;margin-bottom:6px;font-size:0.88rem;color:#7c3aed;">
-                <span>🎟️ prosnobd Voucher Applied</span>
+                <span>🎟️ posnobd Voucher Applied</span>
                 <strong>− ${App.formatBDT(quote.voucher_used)}</strong>
               </div>` : ""}
             <hr style="border:none;border-top:1px dashed var(--border);margin:8px 0;" />
@@ -869,14 +869,14 @@
           </div>
 
           <div style="display:flex;gap:8px;margin-bottom:10px;">
-            <input id="chk-coupon" class="form-control" placeholder="Affiliate Coupon Code (e.g., PROSNO10)" value="${esc(ctx.couponCode)}" />
+            <input id="chk-coupon" class="form-control" placeholder="Affiliate Coupon Code (e.g., POSNO10)" value="${esc(ctx.couponCode)}" />
             <button class="btn btn-outline" type="button" onclick="ProsnoUI.applyCoupon()">Apply</button>
           </div>
           ${quote.affiliate_note ? `<div style="font-size:0.78rem;color:#b45309;margin-bottom:8px;">ℹ️ ${esc(quote.affiliate_note)}</div>` : ""}
           ${u && u.voucher_balance > 0 ? `
             <label style="display:flex;align-items:center;gap:8px;font-size:0.84rem;margin-bottom:10px;cursor:pointer;">
               <input type="checkbox" ${ctx.useVoucher ? "checked" : ""} onchange="ProsnoUI.toggleVoucher(this.checked)" />
-              Use prosnobd Voucher Balance (${App.formatBDT(u.voucher_balance)})
+              Use posnobd Voucher Balance (${App.formatBDT(u.voucher_balance)})
             </label>` : ""}
 
           <div class="form-group">
@@ -974,7 +974,7 @@
       <div class="modal-backdrop">
         <div class="modal-box" style="max-width:680px;">
           <button class="modal-close" onclick="document.getElementById('modal-root').innerHTML=''">✕</button>
-          <span class="badge badge-emerald">📝 prosnobd Mock Test Packages</span>
+          <span class="badge badge-emerald">📝 posnobd Mock Test Packages</span>
           <h2 style="margin:6px 0 6px;">Select a Mock Test Package</h2>
           <p style="margin:0 0 14px;padding:10px 12px;border-radius:10px;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;font-size:0.86rem;font-weight:600;">
             ${esc(data.top_message)}
@@ -1032,7 +1032,7 @@
       }
       if (!App.state.user) {
         try {
-          sessionStorage.setItem("prosnobd_pending_mock_pkg", JSON.stringify({ slug: categorySlug, name: packageName }));
+          sessionStorage.setItem("posnobd_pending_mock_pkg", JSON.stringify({ slug: categorySlug, name: packageName }));
         } catch (_) {}
         App.toast(`Sign up or log in to continue with the ${packageName} Mock Test Package.`, "info");
         App.navigate("/register");

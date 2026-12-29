@@ -1,6 +1,6 @@
 "use strict";
 /**
- * Role-Based Admin & Editor REST API Handlers for prosnobd (Node.js)
+ * Role-Based Admin & Editor REST API Handlers for posnobd (Node.js)
  * Enforces strict Main Admin vs Editor isolation:
  *   - Editors CAN post, edit, delete content (PDFs, courses/videos, mock tests, homepage rotation, stories)
  *   - Editors receive 403 on core settings, staff management, student history, financials, backups,
@@ -257,7 +257,7 @@ async function handleAdminGet(ctx, conn, user, reqPath) {
       slots,
       global: {
         mode: settings.ad_global_mode || "default_brand",
-        image_url: settings.ad_global_image || "/static/images/prosnobd-ad-banner.png",
+        image_url: settings.ad_global_image || "/static/images/posnobd-ad-banner.png",
         link_url: settings.ad_global_link || "/others/courses",
         script_html: settings.ad_global_script || "",
       },
@@ -367,7 +367,7 @@ async function handleAdminPost(ctx, conn, user, reqPath, body) {
     const paperSection = sanitizeText(body.paper_section, 40).toLowerCase();
     const board = sanitizeText(body.board || "All Boards", 50);
     const year = sanitizeText(body.year || "2026", 12);
-    const institution = sanitizeText(body.institution || board || "prosnobd Editorial", 100);
+    const institution = sanitizeText(body.institution || board || "posnobd Editorial", 100);
     const rawPrice = Math.max(0, Number(body.price || 0));
     const isPaid = (body.is_paid !== undefined ? Boolean(body.is_paid) : true) || rawPrice > 0 ? 1 : 0;
     const price = isPaid ? rawPrice : 0;
@@ -590,9 +590,9 @@ async function handleAdminPost(ctx, conn, user, reqPath, body) {
     const title = sanitizeText(body.title, 120) || curRow.title;
     const subtitle = sanitizeText(body.subtitle, 240);
     const badge = sanitizeText(body.badge || "Online Batch", 50);
-    const instructor = sanitizeText(body.instructor || "prosnobd Instructor", 80);
+    const instructor = sanitizeText(body.instructor || "posnobd Instructor", 80);
     const instructorRole = sanitizeText(body.instructor_role || "Senior Instructor", 80);
-    const instructorOrg = sanitizeText(body.instructor_org || "prosnobd Academy", 80);
+    const instructorOrg = sanitizeText(body.instructor_org || "posnobd Academy", 80);
     const price = Number(body.price || 0);
     const duration = sanitizeText(body.duration || "8 Weeks", 60);
     const description = sanitizeText(body.description || subtitle, 800);
@@ -861,7 +861,7 @@ async function handleAdminPost(ctx, conn, user, reqPath, body) {
       );
       sendNotification(
         conn, u.id, "email+sms", `${u.email || ""} / ${u.mobile}`,
-        "device_change_approved", "Device Change Approved — prosnobd",
+        "device_change_approved", "Device Change Approved — posnobd",
         "Your device-change request has been APPROVED! Your previous device was logged out immediately and your new device is now authorized."
       );
       msg = "Approved! Old sessions logged out immediately and new device authorized.";
@@ -872,8 +872,8 @@ async function handleAdminPost(ctx, conn, user, reqPath, body) {
       );
       sendNotification(
         conn, u.id, "email+sms", `${u.email || ""} / ${u.mobile}`,
-        "device_change_rejected", "Device Change Request Rejected — prosnobd",
-        `Your device-change request was rejected. Note: ${note || "Please contact support@prosnobd.com."}`
+        "device_change_rejected", "Device Change Request Rejected — posnobd",
+        `Your device-change request was rejected. Note: ${note || "Please contact support@posnobd.com."}`
       );
       msg = "Device-change request rejected and user notified.";
     }
@@ -904,7 +904,7 @@ async function handleAdminPost(ctx, conn, user, reqPath, body) {
       let resTxt;
       if (rr.preferred_resolution === "voucher") {
         conn.run("UPDATE users SET voucher_balance = voucher_balance + ? WHERE id = ?", pay.net_amount, u.id);
-        resTxt = `Credited BDT ${Number(pay.net_amount).toFixed(2)} as a prosnobd Voucher.`;
+        resTxt = `Credited BDT ${Number(pay.net_amount).toFixed(2)} as a posnobd Voucher.`;
       } else {
         resTxt = `Refund of BDT ${Number(pay.net_amount).toFixed(2)} to ${pay.gateway} will be completed within 7–14 working days.`;
       }
@@ -961,7 +961,7 @@ async function handleAdminPost(ctx, conn, user, reqPath, body) {
     sendNotification(
       conn, aff.user_id, "email+sms", `${aff.email || ""} / ${aff.mobile}`,
       `affiliate_${status}`, `Affiliate Status Updated: ${status.toUpperCase()}`,
-      `Your prosnobd Affiliate status is now ${status.toUpperCase()}. Referral Code: ${aff.ref_code}.`
+      `Your posnobd Affiliate status is now ${status.toUpperCase()}. Referral Code: ${aff.ref_code}.`
     );
     return ctx.sendJson(200, { ok: true, message: `Affiliate updated (${status}).` });
   }
@@ -1076,7 +1076,7 @@ function handleAdminPut(ctx, conn, user, reqPath, body) {
 
   if (reqPath === "/api/admin/ads") {
     if (!requireAdminOnly(ctx, user)) return;
-    let imgUrl = body.image_url || "/static/images/prosnobd-ad-banner.png";
+    let imgUrl = body.image_url || "/static/images/posnobd-ad-banner.png";
     if (body.image_base64) {
       imgUrl = saveBase64Image(body.image_base64, body.image_upload_name || "ad-banner.png");
     }

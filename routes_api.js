@@ -1,7 +1,7 @@
 "use strict";
 /**
  * Public, Student, Auth, Protected Streaming (PDF & Video Range),
- * Mock Test OMR, Checkout, Refund, Affiliate, and Inquiry REST APIs for prosnobd (Node.js)
+ * Mock Test OMR, Checkout, Refund, Affiliate, and Inquiry REST APIs for posnobd (Node.js)
  */
 const fs = require("node:fs");
 const path = require("node:path");
@@ -114,11 +114,11 @@ async function handleApiGet(ctx, conn, user, reqPath, qs) {
       userOut.affiliate = aff || null;
     }
 
-    const refCookie = ctx.cookies.prosnobd_ref || "";
+    const refCookie = ctx.cookies.posnobd_ref || "";
     return ctx.sendJson(200, {
       site: {
         name: SITE_NAME,
-        domain: "www.prosnobd.com",
+        domain: "www.posnobd.com",
         currency: settings.currency || "BDT",
         currency_symbol: settings.currency_symbol || "৳",
         support_email: settings.support_email,
@@ -131,7 +131,7 @@ async function handleApiGet(ctx, conn, user, reqPath, qs) {
         affiliate_hold_days: Number(settings.affiliate_hold_days || 8),
         ad_global: {
           mode: settings.ad_global_mode || "default_brand",
-          image_url: settings.ad_global_image || "/static/images/prosnobd-ad-banner.png",
+          image_url: settings.ad_global_image || "/static/images/posnobd-ad-banner.png",
           link_url: settings.ad_global_link || "/others/courses",
           script_html: settings.ad_global_script || "",
         },
@@ -892,13 +892,13 @@ async function handleApiGet(ctx, conn, user, reqPath, qs) {
       });
     }
 
-    const docTitle = payload.title || "prosnobd Question Paper";
-    const docCat = String(payload.cat || "prosnobd").toUpperCase();
+    const docTitle = payload.title || "posnobd Question Paper";
+    const docCat = String(payload.cat || "posnobd").toUpperCase();
     const previewQs = docRow ? safeJsonParse(docRow.preview_questions_json, []) : [];
     const pages = [
       {
         page: 1,
-        header: `prosnobd Official View-Only Bank — ${docCat}`,
+        header: `posnobd Official View-Only Bank — ${docCat}`,
         title: docTitle,
         items: previewQs.concat([
           {
@@ -915,7 +915,7 @@ async function handleApiGet(ctx, conn, user, reqPath, qs) {
       },
       {
         page: 2,
-        header: `prosnobd Detailed Solutions & Shortcuts — ${docCat}`,
+        header: `posnobd Detailed Solutions & Shortcuts — ${docCat}`,
         title: `${docTitle} (Page 2)`,
         items: [
           {
@@ -1266,7 +1266,7 @@ async function handleApiGet(ctx, conn, user, reqPath, qs) {
     const settings = getSettings(conn);
     let htmlOut = String(page.content_html || "")
       .split("{{SUPPORT_EMAIL}}")
-      .join(settings.support_email || "support@prosnobd.com")
+      .join(settings.support_email || "support@posnobd.com")
       .split("{{HELPLINE_NUMBER}}")
       .join(settings.helpline_number || "+880 1700-000999");
     page.rendered_html = htmlOut;
@@ -1405,7 +1405,7 @@ async function handleApiGet(ctx, conn, user, reqPath, qs) {
       qUpper, qUpper, qPhone
     );
     if (!row) {
-      return ctx.sendJson(200, { found: false, message: "No Prosnobd affiliate matched this code or mobile number." });
+      return ctx.sendJson(200, { found: false, message: "No Posnobd affiliate matched this code or mobile number." });
     }
     return ctx.sendJson(200, {
       found: true,
@@ -1444,7 +1444,7 @@ async function handleApiGet(ctx, conn, user, reqPath, qs) {
     if (!rows.length) {
       return ctx.sendJson(200, {
         found: false,
-        message: "No verified Prosnobd Course Certificate found for this query.",
+        message: "No verified Posnobd Course Certificate found for this query.",
       });
     }
     const certs = rows.map((r) => ({
@@ -1489,8 +1489,8 @@ async function handleApiPost(ctx, conn, user, token, reqPath, body) {
     );
     sendNotification(
       conn, null, "email+sms", target, `otp_${purpose}`,
-      `prosnobd Verification OTP: ${code}`,
-      `Your prosnobd OTP code is ${code}. Valid for 10 minutes. Never share this code.`
+      `posnobd Verification OTP: ${code}`,
+      `Your posnobd OTP code is ${code}. Valid for 10 minutes. Never share this code.`
     );
     return ctx.sendJson(200, {
       ok: true,
@@ -1599,7 +1599,7 @@ async function handleApiPost(ctx, conn, user, token, reqPath, body) {
         supabase_saved: sbSaved,
         message: "Student account created and logged in!",
       },
-      { "Set-Cookie": `prosnobd_session=${sessTok}; Path=/; Max-Age=2592000; HttpOnly; SameSite=Lax${secFlag}` }
+      { "Set-Cookie": `posnobd_session=${sessTok}; Path=/; Max-Age=2592000; HttpOnly; SameSite=Lax${secFlag}` }
     );
   }
 
@@ -1660,7 +1660,7 @@ async function handleApiPost(ctx, conn, user, token, reqPath, body) {
     return ctx.sendJson(
       200,
       { ok: true, token: sessTok, role: u.role, full_name: u.full_name },
-      { "Set-Cookie": `prosnobd_session=${sessTok}; Path=/; Max-Age=2592000; HttpOnly; SameSite=Lax${secFlag}` }
+      { "Set-Cookie": `posnobd_session=${sessTok}; Path=/; Max-Age=2592000; HttpOnly; SameSite=Lax${secFlag}` }
     );
   }
 
@@ -1706,7 +1706,7 @@ async function handleApiPost(ctx, conn, user, token, reqPath, body) {
        VALUES (?, ?, ?, ?, ?, 1, ?, ?)`,
       sessTok, u.id, deviceFp, deviceLabel, ctx.clientIp, now, now
     );
-    noIdx["Set-Cookie"] = `prosnobd_session=${sessTok}; Path=/; Max-Age=43200; HttpOnly; SameSite=Strict${secFlag}`;
+    noIdx["Set-Cookie"] = `posnobd_session=${sessTok}; Path=/; Max-Age=43200; HttpOnly; SameSite=Strict${secFlag}`;
     return ctx.sendJson(200, { ok: true, token: sessTok, role: u.role, full_name: u.full_name }, noIdx);
   }
 
@@ -1738,7 +1738,7 @@ async function handleApiPost(ctx, conn, user, token, reqPath, body) {
   // 5. Logout
   if (reqPath === "/api/auth/logout") {
     if (token) conn.run("UPDATE sessions SET is_active = 0 WHERE token = ?", token);
-    return ctx.sendJson(200, { ok: true }, { "Set-Cookie": "prosnobd_session=; Path=/; Max-Age=0" });
+    return ctx.sendJson(200, { ok: true }, { "Set-Cookie": "posnobd_session=; Path=/; Max-Age=0" });
   }
 
   // 6. Request New Device Access
@@ -1757,7 +1757,7 @@ async function handleApiPost(ctx, conn, user, token, reqPath, body) {
     const maxChanges = Number(settings.max_device_changes_per_user || 3) || 3;
     if (Number(u.device_changes_used || 0) >= maxChanges) {
       return ctx.sendJson(403, {
-        error: `Maximum device change limit (${maxChanges}) reached. Please contact support@prosnobd.com.`,
+        error: `Maximum device change limit (${maxChanges}) reached. Please contact support@posnobd.com.`,
       });
     }
 
@@ -1777,7 +1777,7 @@ async function handleApiPost(ctx, conn, user, token, reqPath, body) {
     );
     sendNotification(
       conn, u.id, "email+sms", `${u.email || ""} / ${u.mobile}`,
-      "device_change_requested", "Device Change Request Received — prosnobd",
+      "device_change_requested", "Device Change Request Received — posnobd",
       "We received your request to transfer your subscription to a new device. You will be notified as soon as Admin approves or reviews it."
     );
     const sbSaved = await syncDeviceChangeInquiry(
@@ -1877,8 +1877,8 @@ async function handleApiPost(ctx, conn, user, token, reqPath, body) {
 
     const bst = nowBstParts();
     const watermark = user
-      ? `${user.full_name} • ${user.mobile} • ${user.email || ""} • prosnobd`
-      : `Guest Preview • www.prosnobd.com • ${bst.dateStr} ${bst.timeStr}`;
+      ? `${user.full_name} • ${user.mobile} • ${user.email || ""} • posnobd`
+      : `Guest Preview • www.posnobd.com • ${bst.dateStr} ${bst.timeStr}`;
 
     return ctx.sendJson(200, {
       stream_url: `/api/pdf/stream/${streamTok}`,
@@ -1922,7 +1922,7 @@ async function handleApiPost(ctx, conn, user, token, reqPath, body) {
     );
     const streamUrl = srcType === "upload" && lesson.video_file ? `/api/video/stream/${vtok}` : "";
     const embedUrl = srcType === "embed" ? normalizeVideoEmbedUrl(lesson.video_url || "") : "";
-    const wm = user ? `${user.full_name} • ${user.mobile} • prosnobd Private Stream` : "Free Preview • www.prosnobd.com";
+    const wm = user ? `${user.full_name} • ${user.mobile} • posnobd Private Stream` : "Free Preview • www.posnobd.com";
     return ctx.sendJson(200, {
       signed_token: vtok,
       source_type: srcType,
@@ -1957,7 +1957,7 @@ async function handleApiPost(ctx, conn, user, token, reqPath, body) {
 
   // 9. Checkout Quote & Payment Completion
   if (reqPath === "/api/checkout/quote") {
-    const refCode = body.ref_code || ctx.cookies.prosnobd_ref || "";
+    const refCode = body.ref_code || ctx.cookies.posnobd_ref || "";
     const [quote, err] = calculateCheckoutQuote(
       conn,
       user,
@@ -1977,7 +1977,7 @@ async function handleApiPost(ctx, conn, user, token, reqPath, body) {
       return ctx.sendJson(400, { error: "You must accept Terms & Conditions and Privacy Policy before paying." });
     }
     const gateway = String(body.gateway || "bKash").trim();
-    const refCode = body.ref_code || ctx.cookies.prosnobd_ref || "";
+    const refCode = body.ref_code || ctx.cookies.posnobd_ref || "";
     const [quote, err] = calculateCheckoutQuote(
       conn,
       user,
@@ -2166,7 +2166,7 @@ async function handleApiPost(ctx, conn, user, token, reqPath, body) {
 
     if (!body.compliance_terms) {
       return ctx.sendJson(400, {
-        error: "You must agree to the prosnobd Terms & Conditions, Privacy Policy, and Affiliate Rules.",
+        error: "You must agree to the posnobd Terms & Conditions, Privacy Policy, and Affiliate Rules.",
       });
     }
     if ("compliance_no_self_ref" in body && !body.compliance_no_self_ref) {
@@ -2247,7 +2247,7 @@ async function handleApiPost(ctx, conn, user, token, reqPath, body) {
          VALUES (?, ?, ?, ?, ?, 1, ?, ?)`,
         sessTok, newUid, deviceFp, deviceLabel, ctx.clientIp, now, now
       );
-      extraHeaders["Set-Cookie"] = `prosnobd_session=${sessTok}; Path=/; Max-Age=2592000; HttpOnly; SameSite=Lax${secFlag}`;
+      extraHeaders["Set-Cookie"] = `posnobd_session=${sessTok}; Path=/; Max-Age=2592000; HttpOnly; SameSite=Lax${secFlag}`;
       targetUser = { id: newUid, full_name: fullName, email, mobile, role: "affiliate" };
     }
 
@@ -2280,8 +2280,8 @@ async function handleApiPost(ctx, conn, user, token, reqPath, body) {
     );
     sendNotification(
       conn, targetUser.id, "email+sms", `${email} / ${mobile}`,
-      "affiliate_applied", `Affiliate Application Received (${appRefId}) — prosnobd`,
-      `Thank you ${holder}! Your prosnobd Affiliate application (Ref: ${appRefId}) is pending Admin review (24–48 hours).`
+      "affiliate_applied", `Affiliate Application Received (${appRefId}) — posnobd`,
+      `Thank you ${holder}! Your posnobd Affiliate application (Ref: ${appRefId}) is pending Admin review (24–48 hours).`
     );
     const sbSaved = await syncAffiliateApplication(
       appRefId, refCode, fullName, mobile, email, district,
@@ -2351,7 +2351,7 @@ async function handleApiPost(ctx, conn, user, token, reqPath, body) {
         ok: false,
         affiliate_status: aff.status,
         application_ref_id: refId,
-        message: `Your affiliate account status is currently ${stLbl}. Please contact support@prosnobd.com for assistance.`,
+        message: `Your affiliate account status is currently ${stLbl}. Please contact support@posnobd.com for assistance.`,
       });
     }
 
@@ -2376,7 +2376,7 @@ async function handleApiPost(ctx, conn, user, token, reqPath, body) {
         full_name: u.full_name,
         ref_code: aff.ref_code,
       },
-      { "Set-Cookie": `prosnobd_session=${sessTok}; Path=/; Max-Age=${maxAge}; HttpOnly; SameSite=Lax${secFlag}` }
+      { "Set-Cookie": `posnobd_session=${sessTok}; Path=/; Max-Age=${maxAge}; HttpOnly; SameSite=Lax${secFlag}` }
     );
   }
 

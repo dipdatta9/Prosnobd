@@ -1,5 +1,5 @@
 @echo off
-title prosnobd Educational Portal Server (Node.js)
+title posnobd Educational Portal Server (Node.js)
 cd /d "%~dp0"
 where node >nul 2>&1
 if errorlevel 1 (
@@ -7,6 +7,6 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-echo Starting prosnobd Node.js server on http://127.0.0.1:8080 ...
+echo Starting posnobd Node.js server on http://127.0.0.1:8080 ...
 node server.js
 pause

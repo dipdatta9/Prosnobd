@@ -1,10 +1,10 @@
 /**
- * prosnobd Role-Based Admin & Editor Panel (/admin)
+ * posnobd Role-Based Admin & Editor Panel (/admin)
  * Admin: Full platform management
  * Editor: Daily Rotation, Photocards, Protected PDFs, Content & Mock Tests
  */
 (function () {
-  const App = window.ProsnoApp;
+  const App = window.PosnoApp;
   const esc = (s) => App.escape(s);
 
   let activeTab = "overview";
@@ -81,7 +81,7 @@
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
           <div>
             <span class="badge ${isAdmin ? "badge-emerald" : "badge-royal"}">${u.role.toUpperCase()} CONTROL PANEL</span>
-            <h1 style="margin:4px 0 0;font-size:1.5rem;">prosnobd Management Console</h1>
+            <h1 style="margin:4px 0 0;font-size:1.5rem;">posnobd Management Console</h1>
           </div>
           <a href="/" data-link="/" class="btn btn-outline btn-sm">← View Live Portal</a>
         </div>
@@ -177,7 +177,7 @@
         </p>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;">
           <div class="form-group"><label class="form-label">Editor Full Name</label><input id="ed-name" class="form-control" placeholder="e.g., Karim Uddin" /></div>
-          <div class="form-group"><label class="form-label">Email Address</label><input id="ed-email" type="email" class="form-control" placeholder="editor2@prosnobd.com" /></div>
+          <div class="form-group"><label class="form-label">Email Address</label><input id="ed-email" type="email" class="form-control" placeholder="editor2@posnobd.com" /></div>
           <div class="form-group"><label class="form-label">BD Mobile Number</label><input id="ed-mobile" class="form-control" placeholder="017XXXXXXXX" /></div>
           <div class="form-group"><label class="form-label">Initial Password (min 8 chars)</label><input id="ed-pw" type="password" class="form-control" placeholder="Minimum 8 characters" /></div>
         </div>
@@ -1032,7 +1032,7 @@
           <div class="form-group"><label class="form-label">Display Order</label><input id="ss-order" type="number" class="form-control" value="${this._cachedStories.length + 1}" /></div>
           <div class="form-group"><label class="form-label">Upload Portrait Thumbnail (9:16 PNG/JPG)</label><input id="ss-file" type="file" accept="image/*" class="form-control" /></div>
         </div>
-        <div class="form-group"><label class="form-label">Student Story Quote (Bangla / English)</label><textarea id="ss-quote" class="form-control" rows="2" placeholder="Share the student's experience with prosnobd..."></textarea></div>
+        <div class="form-group"><label class="form-label">Student Story Quote (Bangla / English)</label><textarea id="ss-quote" class="form-control" rows="2" placeholder="Share the student's experience with posnobd..."></textarea></div>
         <button id="ss-save-btn" class="btn btn-primary" onclick="ProsnoAdmin.saveSuccessStory()">+ Publish Success Story</button>
       </div>
 
@@ -1148,7 +1148,7 @@
           <div class="form-group"><label class="form-label">Duration</label><input id="ce-dur" class="form-control" value="${esc(first.duration || "8 Weeks")}" /></div>
           <div class="form-group"><label class="form-label">Instructor Name</label><input id="ce-inst" class="form-control" value="${esc(first.instructor || "")}" /></div>
           <div class="form-group"><label class="form-label">Instructor Role</label><input id="ce-role" class="form-control" value="${esc(first.instructor_role || "Senior Instructor")}" /></div>
-          <div class="form-group"><label class="form-label">Instructor Organization</label><input id="ce-org" class="form-control" value="${esc(first.instructor_org || "prosnobd Academy")}" /></div>
+          <div class="form-group"><label class="form-label">Instructor Organization</label><input id="ce-org" class="form-control" value="${esc(first.instructor_org || "posnobd Academy")}" /></div>
           <div class="form-group"><label class="form-label">Replace Course Thumbnail (PNG/JPG)</label><input id="ce-img" type="file" accept="image/*" class="form-control" /></div>
         </div>
         <div class="form-group"><label class="form-label">Short Subtitle</label><input id="ce-sub" class="form-control" value="${esc(first.subtitle || "")}" /></div>
@@ -1964,11 +1964,11 @@
       return `
       <div class="panel" style="margin-bottom:16px;">
         <h3 style="margin:0 0 8px;">📢 One-Click Global Advertisement Control (All &lt;AdSlot /&gt; Slots)</h3>
-        <p style="font-size:0.83rem;color:var(--ink-500);margin:0 0 12px;">Switch every ad slot globally between the animated prosnobd brand PNG, a custom sponsor banner, or ad network scripts (e.g., Google AdSense).</p>
+        <p style="font-size:0.83rem;color:var(--ink-500);margin:0 0 12px;">Switch every ad slot globally between the animated posnobd brand PNG, a custom sponsor banner, or ad network scripts (e.g., Google AdSense).</p>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;">
           <div class="form-group"><label class="form-label">Ad Mode</label>
             <select id="ad-g-mode" class="form-control">
-              <option value="default_brand" ${g.mode === "default_brand" ? "selected" : ""}>Default Animated prosnobd PNG</option>
+              <option value="default_brand" ${g.mode === "default_brand" ? "selected" : ""}>Default Animated posnobd PNG</option>
               <option value="custom_banner" ${g.mode === "custom_banner" ? "selected" : ""}>Custom Sponsor Banner Image + Link</option>
               <option value="ad_script" ${g.mode === "ad_script" ? "selected" : ""}>Ad Network Script (Google AdSense / HTML)</option>
             </select>
@@ -2027,7 +2027,7 @@
           method: "PUT",
           body: JSON.stringify({
             apply_globally: false, slot_id: slotId, mode: "default_brand",
-            image_url: "/static/images/prosnobd-ad-banner.png", link_url: "/others/courses", script_html: "", is_enabled: true
+            image_url: "/static/images/posnobd-ad-banner.png", link_url: "/others/courses", script_html: "", is_enabled: true
           }),
         });
         await App.refreshBootstrap();
@@ -2271,7 +2271,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `prosnobd-students-history-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.download = `posnobd-students-history-${new Date().toISOString().slice(0, 10)}.csv`;
       document.body.appendChild(a);
       a.click();
       a.remove();

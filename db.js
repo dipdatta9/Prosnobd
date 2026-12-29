@@ -1,6 +1,6 @@
 "use strict";
 /**
- * SQLite Database Layer for prosnobd (Node.js)
+ * SQLite Database Layer for posnobd (Node.js)
  * - Zero-compile built-in `node:sqlite` (Node 22.5+ / 24 LTS) with automatic `better-sqlite3` fallback (Node 20)
  * - Complete relational schema + canonical seed loader from seed_data.json
  * - Crash-safe online SQLite backups via VACUUM INTO
@@ -240,7 +240,7 @@ function initDb() {
       quiz_count INTEGER DEFAULT 15,
       live_classes INTEGER DEFAULT 12,
       instructor_role TEXT DEFAULT 'Senior Instructor',
-      instructor_org TEXT DEFAULT 'prosnobd Academy',
+      instructor_org TEXT DEFAULT 'posnobd Academy',
       outcomes_json TEXT DEFAULT '[]',
       faqs_json TEXT DEFAULT '[]',
       requirements_json TEXT DEFAULT '[]',
@@ -449,7 +449,7 @@ function initDb() {
       slot_id TEXT PRIMARY KEY,
       label TEXT NOT NULL,
       mode TEXT NOT NULL DEFAULT 'default_brand',
-      image_url TEXT DEFAULT '/static/images/prosnobd-ad-banner.png',
+      image_url TEXT DEFAULT '/static/images/posnobd-ad-banner.png',
       link_url TEXT DEFAULT '/others/courses',
       script_html TEXT DEFAULT '',
       is_enabled INTEGER NOT NULL DEFAULT 1,
@@ -570,10 +570,10 @@ function seedFromCanonicalSnapshot(conn) {
   const uCnt = conn.get("SELECT COUNT(*) AS c FROM users").c;
   if (uCnt === 0) {
     const seedUsers = [
-      ["Tanvir Rahman (Admin)", "admin@prosnobd.com", "01711000001", hashPassword("Admin@123"), "admin", "Chattogram", "bcs", null, null],
-      ["Nusrat Jahan (Editor)", "editor@prosnobd.com", "01711000002", hashPassword("Editor@123"), "editor", "Sylhet", "bank-job", null, null],
-      ["Mahmudul Hasan (Student)", "student@prosnobd.com", "01711000003", hashPassword("Student@123"), "student", "Rajshahi", "bcs", null, null],
-      ["Farhana Akter (Affiliate)", "affiliate@prosnobd.com", "01711000004", hashPassword("Affiliate@123"), "affiliate", "Khulna", "university-admission", null, null],
+      ["Tanvir Rahman (Admin)", "admin@posnobd.com", "01711000001", hashPassword("Admin@123"), "admin", "Chattogram", "bcs", null, null],
+      ["Nusrat Jahan (Editor)", "editor@posnobd.com", "01711000002", hashPassword("Editor@123"), "editor", "Sylhet", "bank-job", null, null],
+      ["Mahmudul Hasan (Student)", "student@posnobd.com", "01711000003", hashPassword("Student@123"), "student", "Rajshahi", "bcs", null, null],
+      ["Farhana Akter (Affiliate)", "affiliate@posnobd.com", "01711000004", hashPassword("Affiliate@123"), "affiliate", "Khulna", "university-admission", null, null],
     ];
     for (const [fn, em, mob, ph, role, dist, cat, fp, lbl] of seedUsers) {
       conn.run(
@@ -597,13 +597,13 @@ function seedFromCanonicalSnapshot(conn) {
       now, exp1Yr, payRes.lastInsertRowid
     );
 
-    // Seed Demo Approved Affiliate (Ref: FARHANA15, Coupon: PROSNO10)
+    // Seed Demo Approved Affiliate (Ref: FARHANA15, Coupon: POSNO10)
     conn.run(
       `INSERT INTO affiliates (user_id, ref_code, coupon_code, payout_holder_name, mobile, email, district,
         channels_json, channel_url, target_categories_json, payout_method, payout_account_type, payout_mobile,
         application_ref_id, status, clicks, created_at, approved_at)
-       VALUES (4, 'FARHANA15', 'PROSNO10', 'Farhana Akter', '01711000004', 'affiliate@prosnobd.com', 'Khulna',
-        ?, 'https://facebook.com/prosnobdstudyhub', ?, 'bKash', 'Personal', '01711000004',
+       VALUES (4, 'FARHANA15', 'POSNO10', 'Farhana Akter', '01711000004', 'affiliate@posnobd.com', 'Khulna',
+        ?, 'https://facebook.com/posnobdstudyhub', ?, 'bKash', 'Personal', '01711000004',
         'AFF-000001', 'approved', 142, ?, ?)`,
       JSON.stringify(["Facebook Page/Group", "YouTube Channel", "Telegram/WhatsApp Group"]),
       JSON.stringify(["BCS", "Bank Job", "University Admission", "Courses"]),
@@ -616,7 +616,7 @@ function seedFromCanonicalSnapshot(conn) {
   if (!ownerRow) {
     conn.run(
       `INSERT INTO users (full_name, email, mobile, password_hash, role, district, address, institution_name, academic_category, is_verified, is_active, created_at)
-       VALUES ('Main Admin (prosnobd)', 'dattada100@gmail.com', '01700000100', ?, 'admin', 'Bangladesh', 'Bangladesh', 'prosnobd', 'Admin', 1, 1, ?)`,
+       VALUES ('Main Admin (posnobd)', 'dattada100@gmail.com', '01700000100', ?, 'admin', 'Bangladesh', 'Bangladesh', 'posnobd', 'Admin', 1, 1, ?)`,
       hashPassword("D+T12072026"), now
     );
   }
@@ -663,7 +663,7 @@ function seedFromCanonicalSnapshot(conn) {
         c.syllabus_json, c.pdf_filename, c.badge || "Online Batch", c.features_json || "[]",
         c.rating ?? 4.9, c.review_count ?? 128, c.enrolled_count ?? 420, c.video_count ?? 30,
         c.quiz_count ?? 15, c.live_classes ?? 12, c.instructor_role || "Senior Instructor",
-        c.instructor_org || "prosnobd Academy", c.outcomes_json || "[]", c.faqs_json || "[]",
+        c.instructor_org || "posnobd Academy", c.outcomes_json || "[]", c.faqs_json || "[]",
         c.requirements_json || "[]", c.display_order || 1, c.created_at || now
       );
     }
@@ -742,7 +742,7 @@ function seedFromCanonicalSnapshot(conn) {
 function createDatabaseBackup(triggerType = "manual", createdBy = "system", existingConn = null) {
   fs.mkdirSync(BACKUP_DIR, { recursive: true });
   const ts = nowBstParts().backupTs;
-  const filename = `prosnobd_backup_${ts}.db`;
+  const filename = `posnobd_backup_${ts}.db`;
   const dest = path.join(BACKUP_DIR, filename);
   const conn = existingConn || getConn();
   try {

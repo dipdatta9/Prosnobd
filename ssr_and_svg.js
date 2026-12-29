@@ -1,6 +1,6 @@
 "use strict";
 /**
- * SSR SEO Shell, HTML escaping, URL helpers, and Dynamic SVG Generators for prosnobd (Node.js)
+ * SSR SEO Shell, HTML escaping, URL helpers, and Dynamic SVG Generators for posnobd (Node.js)
  */
 const path = require("node:path");
 const {
@@ -78,10 +78,10 @@ function normalizeVideoEmbedUrl(rawUrl) {
 
 function buildSeoMeta(conn, reqPath) {
   const meta = {
-    title: "prosnobd — Bangladesh's Smart Exam, Question Bank & Career Portal",
+    title: "posnobd — Bangladesh's Smart Exam, Question Bank & Career Portal",
     description:
       "Access view-only question banks, SSC/HSC test papers, University Admission, BCS, Bank Job, Teacher, Police & NSI, Courses & live OMR Mock Tests in Bangladesh.",
-    image: "/static/images/prosnobd-ad-banner.png",
+    image: "/static/images/posnobd-ad-banner.png",
     url: `${SITE_URL}${reqPath}`,
     noindex: false,
   };
@@ -92,7 +92,7 @@ function buildSeoMeta(conn, reqPath) {
     if (govtCards.length) {
       meta.image = govtCards[0].photocard_image;
       const titles = govtCards.slice(0, 2).map((c) => c.title).join(", ");
-      meta.description = `Today's Featured (${hp.bst_date}): ${titles} — plus Scholarship, SSC/HSC Test Papers, University Admission, Career Courses & OMR Mock Tests on prosnobd.`;
+      meta.description = `Today's Featured (${hp.bst_date}): ${titles} — plus Scholarship, SSC/HSC Test Papers, University Admission, Career Courses & OMR Mock Tests on posnobd.`;
     }
     return meta;
   }
@@ -102,14 +102,14 @@ function buildSeoMeta(conn, reqPath) {
     const cat = conn.get("SELECT * FROM categories WHERE slug = ?", catSlug);
     if (cat) {
       const label = sub === "police" ? "Police (Police & NSI)" : cat.name;
-      meta.title = `${label} Question Bank, PDFs & Mock Tests — prosnobd`;
+      meta.title = `${label} Question Bank, PDFs & Mock Tests — posnobd`;
       meta.description = cat.description || meta.description;
       if (["bcs", "bank-job", "teacher", "police-nsi"].includes(catSlug)) {
         const hp = getHomepageData(conn);
         for (const gc of hp.sections.govt_job || []) {
           if (gc.category_slug === catSlug && (!sub || gc.sub_category === sub)) {
             meta.image = gc.photocard_image;
-            meta.title = `${gc.title} | ${label} — prosnobd`;
+            meta.title = `${gc.title} | ${label} — posnobd`;
             break;
           }
         }
@@ -124,7 +124,7 @@ function buildSeoMeta(conn, reqPath) {
     const slug = reqPath.slice("/others/courses/".length).replace(/^\/+|\/+$/g, "");
     const course = conn.get("SELECT * FROM courses WHERE slug = ?", slug);
     if (course) {
-      meta.title = `${course.title} — Online Career Course | prosnobd`;
+      meta.title = `${course.title} — Online Career Course | posnobd`;
       meta.description = course.subtitle;
       meta.image = course.photocard_image;
     }
@@ -134,7 +134,7 @@ function buildSeoMeta(conn, reqPath) {
   if (reqPath === "/scholarship/class-5" || reqPath === "/scholarship/class-8") {
     const clsKey = reqPath.split("/").pop();
     const clsInfo = ACADEMIC_TAXONOMY.scholarship.classes[clsKey];
-    meta.title = `${clsInfo.title} — prosnobd`;
+    meta.title = `${clsInfo.title} — posnobd`;
     meta.description = `${clsInfo.title} organized by Bangla, English, Math, Science & BGS.`;
     meta.image = clsKey === "class-5" ? "/static/images/cards/sch-class5.png" : "/static/images/cards/sch-class8.png";
     return meta;
@@ -144,8 +144,8 @@ function buildSeoMeta(conn, reqPath) {
   if (mBoard) {
     const [, lvl, grp, yr = "2026"] = mBoard;
     const gInfo = ACADEMIC_TAXONOMY[lvl].groups[grp];
-    meta.title = `${lvl.toUpperCase()} ${yr} ${gInfo.name} Question Bank & PDFs — prosnobd`;
-    meta.description = `All Education Boards ${lvl.toUpperCase()} ${yr} ${gInfo.name} subject-wise question papers & view-only PDFs on prosnobd.`;
+    meta.title = `${lvl.toUpperCase()} ${yr} ${gInfo.name} Question Bank & PDFs — posnobd`;
+    meta.description = `All Education Boards ${lvl.toUpperCase()} ${yr} ${gInfo.name} subject-wise question papers & view-only PDFs on posnobd.`;
     meta.image = lvl === "ssc" ? "/static/images/cards/tp-ssc-sci.png" : "/static/images/cards/tp-hsc-sci.png";
     return meta;
   }
@@ -153,8 +153,8 @@ function buildSeoMeta(conn, reqPath) {
   if (ADMISSION_ROUTE_MAP[reqPath]) {
     const uniSlug = ADMISSION_ROUTE_MAP[reqPath];
     const uInfo = ADMISSION_UNIVERSITIES[uniSlug];
-    meta.title = `${uInfo.name} Admission Question Bank & Units — prosnobd`;
-    meta.description = `${uInfo.name} (${uInfo.bn}) admission test unit-wise question papers, view-only PDFs & iconic campus showcase on prosnobd.`;
+    meta.title = `${uInfo.name} Admission Question Bank & Units — posnobd`;
+    meta.description = `${uInfo.name} (${uInfo.bn}) admission test unit-wise question papers, view-only PDFs & iconic campus showcase on posnobd.`;
     meta.image = uInfo.default_card;
     return meta;
   }
@@ -171,14 +171,14 @@ function buildSeoMeta(conn, reqPath) {
     if (parts.length && TEST_PAPER_LEVELS[parts[0]]) {
       const lvl = TEST_PAPER_LEVELS[parts[0]];
       if (parts.length === 1) {
-        meta.title = `${lvl.name} — All Groups & Top School/College Papers | prosnobd`;
+        meta.title = `${lvl.name} — All Groups & Top School/College Papers | posnobd`;
       } else if (parts.length === 2 && lvl.groups[parts[1]]) {
         const grp = lvl.groups[parts[1]];
-        meta.title = `${lvl.name} — ${grp.name} | prosnobd`;
+        meta.title = `${lvl.name} — ${grp.name} | posnobd`;
       } else if (parts.length >= 3 && lvl.groups[parts[1]]) {
         const grp = lvl.groups[parts[1]];
         const subj = grp.subjects.find((s) => s.slug === parts[2]);
-        if (subj) meta.title = `${subj.name} | ${lvl.name} — ${grp.name} | prosnobd`;
+        if (subj) meta.title = `${subj.name} | ${lvl.name} — ${grp.name} | posnobd`;
       }
       meta.image =
         parts[0] === "ssc-test-paper" ? "/static/images/cards/tp-ssc-sci.png" : "/static/images/cards/tp-hsc-sci.png";
@@ -188,8 +188,8 @@ function buildSeoMeta(conn, reqPath) {
 
   if (GOVT_JOB_PAGES[reqPath]) {
     const pg = GOVT_JOB_PAGES[reqPath];
-    meta.title = `${pg.title} | Govt. Job — prosnobd`;
-    meta.description = `${pg.title} — ${pg.section_title} on prosnobd.`;
+    meta.title = `${pg.title} | Govt. Job — posnobd`;
+    meta.description = `${pg.title} — ${pg.section_title} on posnobd.`;
     meta.image =
       pg.category_slug === "bcs"
         ? "/static/images/cards/bcs-46.png"
@@ -200,52 +200,52 @@ function buildSeoMeta(conn, reqPath) {
   }
 
   if (reqPath === "/others/courses") {
-    meta.title = "Career Courses (Web Dev with AI, Cyber Security, Python, MS Office) — prosnobd";
+    meta.title = "Career Courses (Web Dev with AI, Cyber Security, Python, MS Office) — posnobd";
     meta.image = "/static/images/cards/course-web-ai.png";
   } else if (reqPath === "/others/mock-test" || reqPath === "/others/mock-test/search") {
-    meta.title = "Live OMR Mock Test Search & Engine (30% Subscriber Discount) — prosnobd";
+    meta.title = "Live OMR Mock Test Search & Engine (30% Subscriber Discount) — posnobd";
     meta.image = "/static/images/cards/bcs-46.png";
   } else if (reqPath === "/affiliate/login") {
-    meta.title = "Affiliate Login — prosnobd Affiliate Program";
+    meta.title = "Affiliate Login — posnobd Affiliate Program";
     meta.description =
-      "Sign in to your prosnobd Affiliate Dashboard to view referral links, custom coupons, live analytics, and bKash/Nagad payouts.";
+      "Sign in to your posnobd Affiliate Dashboard to view referral links, custom coupons, live analytics, and bKash/Nagad payouts.";
   } else if (reqPath === "/affiliate/register") {
-    meta.title = "Affiliate Register — Earn 15% Commission | prosnobd";
+    meta.title = "Affiliate Register — Earn 15% Commission | posnobd";
     meta.description =
-      "Apply to become a prosnobd Affiliate Partner and earn 15% commission via bKash or Nagad (BDT 500 minimum payout).";
+      "Apply to become a posnobd Affiliate Partner and earn 15% commission via bKash or Nagad (BDT 500 minimum payout).";
   } else if (reqPath === "/affiliate/verify") {
-    meta.title = "Affiliate Verification Portal — Prosnobd";
+    meta.title = "Affiliate Verification Portal — Posnobd";
   } else if (reqPath === "/verify-certificate") {
-    meta.title = "Verify Certificate — Prosnobd";
+    meta.title = "Verify Certificate — Posnobd";
   } else if (reqPath.startsWith("/affiliate")) {
-    meta.title = "prosnobd Affiliate Program — Earn 15% Commission via bKash & Nagad";
+    meta.title = "posnobd Affiliate Program — Earn 15% Commission via bKash & Nagad";
     meta.description =
-      "Join the prosnobd Affiliate Program. Share referral links & custom coupons to earn 15% commission paid directly via bKash or Nagad.";
+      "Join the posnobd Affiliate Program. Share referral links & custom coupons to earn 15% commission paid directly via bKash or Nagad.";
   } else if (reqPath === "/terms-and-conditions") {
-    meta.title = "Terms & Conditions — prosnobd";
+    meta.title = "Terms & Conditions — posnobd";
   } else if (reqPath === "/refund-policy") {
-    meta.title = "Cancellation & Refund Policy — prosnobd";
+    meta.title = "Cancellation & Refund Policy — posnobd";
   } else if (reqPath === "/privacy-policy") {
-    meta.title = "Privacy Policy — prosnobd";
+    meta.title = "Privacy Policy — posnobd";
   } else if (reqPath === "/about") {
-    meta.title = "About & Contact Us — prosnobd";
+    meta.title = "About & Contact Us — posnobd";
   } else if (reqPath === "/contact") {
-    meta.title = "Contact & Support Inquiry — prosnobd";
+    meta.title = "Contact & Support Inquiry — posnobd";
     meta.description =
-      "Send your inquiry about Scholarship, SSC/HSC, University Admission, Govt. Job subscriptions, Courses, or Mock Tests to prosnobd.";
+      "Send your inquiry about Scholarship, SSC/HSC, University Admission, Govt. Job subscriptions, Courses, or Mock Tests to posnobd.";
   } else if (reqPath === "/login") {
-    meta.title = "Student Login — prosnobd";
-    meta.description = "Sign in to your prosnobd student account with your Bangladeshi mobile number or email.";
+    meta.title = "Student Login — posnobd";
+    meta.description = "Sign in to your posnobd student account with your Bangladeshi mobile number or email.";
   } else if (reqPath === "/register") {
-    meta.title = "Student Sign Up — prosnobd";
+    meta.title = "Student Sign Up — posnobd";
     meta.description =
-      "Create your free prosnobd student account for Scholarship, SSC, HSC, Admission Test & Govt. Job prep.";
+      "Create your free posnobd student account for Scholarship, SSC, HSC, Admission Test & Govt. Job prep.";
   } else if (reqPath === "/forgot-password") {
-    meta.title = "Reset Password — prosnobd";
+    meta.title = "Reset Password — posnobd";
   } else if (reqPath === "/dashboard") {
-    meta.title = "Student Dashboard — prosnobd";
+    meta.title = "Student Dashboard — posnobd";
   } else if (reqPath === "/admin" || reqPath === "/admin/login") {
-    meta.title = "Admin Sign In — prosnobd";
+    meta.title = "Admin Sign In — posnobd";
     meta.noindex = true;
   }
 
@@ -270,10 +270,10 @@ function renderSpaShell(meta) {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>${t}</title>${robotsTag}
-  <link rel="icon" type="image/jpeg" href="/static/images/prosnobd-icon.jpg" />
-  <link rel="apple-touch-icon" href="/static/images/prosnobd-icon.jpg" />
+  <link rel="icon" type="image/jpeg" href="/static/images/posnobd-icon.jpg" />
+  <link rel="apple-touch-icon" href="/static/images/posnobd-icon.jpg" />
   <meta name="description" content="${d}" />
-  <meta property="og:site_name" content="prosnobd" />
+  <meta property="og:site_name" content="posnobd" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="${t}" />
   <meta property="og:description" content="${d}" />
@@ -286,30 +286,30 @@ function renderSpaShell(meta) {
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/static/css/styles.css?v=20261228b" />
+  <link rel="stylesheet" href="/static/css/styles.css?v=20261230p" />
   <!-- PDF.js for secure HTML5 Canvas view-only rendering (with built-in offline canvas fallback) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
   <!-- Public Supabase Client Config -->
-  <script>window.__PROSNOBD_ENV__ = ${publicEnv};</script>
+  <script>window.__POSNOBD_ENV__ = ${publicEnv};</script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 </head>
 <body>
   <div id="app">
     <div class="boot-loader">
       <div class="boot-brand">
-        <img src="/static/images/prosnobd-icon.jpg" alt="prosnobd" class="boot-brand-icon" />
-        <span>prosnobd</span>
+        <img src="/static/images/posnobd-icon.jpg" alt="posnobd" class="boot-brand-icon" />
+        <span>posnobd</span>
       </div>
       <div class="boot-spinner"></div>
     </div>
   </div>
   <div id="modal-root"></div>
   <div id="toast-root"></div>
-  <script src="/static/js/supabaseClient.js?v=20261228b"></script>
-  <script src="/static/js/api.js?v=20261228b"></script>
-  <script src="/static/js/components.js?v=20261228b"></script>
-  <script src="/static/js/pages.js?v=20261228b"></script>
-  <script src="/static/js/admin.js?v=20261228b"></script>
+  <script src="/static/js/supabaseClient.js?v=20261230p"></script>
+  <script src="/static/js/api.js?v=20261230p"></script>
+  <script src="/static/js/components.js?v=20261230p"></script>
+  <script src="/static/js/pages.js?v=20261230p"></script>
+  <script src="/static/js/admin.js?v=20261230p"></script>
 </body>
 </html>`;
   return Buffer.from(page, "utf8");
@@ -385,7 +385,7 @@ function renderHomeCardArtSvg(bucket, subjSlug) {
   <rect x="34" y="210" width="110" height="7" rx="3.5" fill="${c2}"/>
   <text x="34" y="264" fill="#e2e8f0" font-family="Plus Jakarta Sans,Segoe UI,sans-serif" font-size="18" font-weight="600">Updated Questions &amp; View-Only PDFs</text>
   <rect x="34" y="330" width="175" height="40" rx="20" fill="rgba(255,255,255,0.14)"/>
-  <text x="56" y="356" fill="#ffffff" font-family="Plus Jakarta Sans,Segoe UI,sans-serif" font-size="16" font-weight="800">prosnobd.com</text>
+  <text x="56" y="356" fill="#ffffff" font-family="Plus Jakarta Sans,Segoe UI,sans-serif" font-size="16" font-weight="800">posnobd.com</text>
 </svg>`,
     "utf8"
   );
@@ -431,7 +431,7 @@ function renderStoryPosterSvg(conn, sid) {
   <rect x="75" y="34" width="210" height="32" rx="16" fill="rgba(0,0,0,0.45)" stroke="${c2}" stroke-opacity="0.6"/>
   <text x="180" y="55" text-anchor="middle" fill="#fef08a" font-family="Plus Jakarta Sans,Segoe UI,sans-serif" font-size="13" font-weight="800">★ ${badge}</text>
   <text x="180" y="388" text-anchor="middle" fill="#fde047" font-family="Noto Sans Bengali,Plus Jakarta Sans,sans-serif" font-size="15" font-weight="700">${quoteShort}</text>
-  <text x="180" y="420" text-anchor="middle" fill="rgba(255,255,255,0.55)" font-family="Plus Jakarta Sans,Segoe UI,sans-serif" font-size="12" font-weight="700">prosnobd Student Story</text>
+  <text x="180" y="420" text-anchor="middle" fill="rgba(255,255,255,0.55)" font-family="Plus Jakarta Sans,Segoe UI,sans-serif" font-size="12" font-weight="700">posnobd Student Story</text>
 </svg>`,
     "utf8"
   );

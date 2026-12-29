@@ -1,5 +1,5 @@
 -- ==============================================================================
--- prosnobd — Complete Supabase PostgreSQL Schema, Hardened RLS & Private Storage
+-- posnobd — Complete Supabase PostgreSQL Schema, Hardened RLS & Private Storage
 -- Paste this entire script into: Supabase Dashboard -> SQL Editor -> New Query -> Run
 --
 -- Security Hardening (Supabase Official Checklist):
@@ -31,8 +31,8 @@ INSERT INTO public.app_settings (key, value) VALUES
     ('currency_symbol', '৳'),
     ('default_validity_days', '365'),
     ('max_device_changes_per_user', '3'),
-    ('support_email', 'support@prosnobd.com'),
-    ('legal_contact_email', 'prosnobd100.com'),
+    ('support_email', 'support@posnobd.com'),
+    ('legal_contact_email', 'posnobd100.com'),
     ('affiliate_commission_rate', '15'),
     ('affiliate_min_payout', '500'),
     ('affiliate_cookie_days', '30'),
@@ -531,7 +531,7 @@ CREATE TABLE IF NOT EXISTS public.courses (
     badge           TEXT DEFAULT 'Online Batch',
     instructor      TEXT NOT NULL,
     instructor_role TEXT DEFAULT 'Senior Instructor',
-    instructor_org  TEXT DEFAULT 'prosnobd Academy',
+    instructor_org  TEXT DEFAULT 'posnobd Academy',
     duration        TEXT DEFAULT '8 Weeks',
     level           TEXT DEFAULT 'Beginner to Pro',
     price_bdt       NUMERIC(10,2) NOT NULL DEFAULT 1999.00,
@@ -603,11 +603,11 @@ CREATE TABLE IF NOT EXISTS public.legal_pages (
 
 INSERT INTO public.legal_pages (slug, title, content_html) VALUES
     ('terms-and-conditions', 'Terms & Conditions',
-     '<h2>Terms &amp; Conditions — prosnobd</h2><p>Governed by the laws and competent courts of Bangladesh. All PDFs are strictly view-only and bound to one registered device. Contact Email: prosnobd100.com.</p>'),
+     '<h2>Terms &amp; Conditions — posnobd</h2><p>Governed by the laws and competent courts of Bangladesh. All PDFs are strictly view-only and bound to one registered device. Contact Email: posnobd100.com.</p>'),
     ('privacy-policy', 'Privacy Policy',
-     '<h2>Privacy Policy — prosnobd</h2><p>We protect student, subscriber, and affiliate data securely under Bangladesh law. Contact Email: prosnobd100.com.</p>'),
+     '<h2>Privacy Policy — posnobd</h2><p>We protect student, subscriber, and affiliate data securely under Bangladesh law. Contact Email: posnobd100.com.</p>'),
     ('refund-policy', 'Cancellation & Refund Policy',
-     '<h2>Cancellation &amp; Refund Policy — prosnobd</h2><p>Refund requests may be submitted within 48 hours of payment if no paid PDF was opened, no Mock Test was attempted, fewer than 5 course videos were completed, and no certificate was earned. Approved refunds automatically reverse associated affiliate commissions.</p>')
+     '<h2>Cancellation &amp; Refund Policy — posnobd</h2><p>Refund requests may be submitted within 48 hours of payment if no paid PDF was opened, no Mock Test was attempted, fewer than 5 course videos were completed, and no certificate was earned. Approved refunds automatically reverse associated affiliate commissions.</p>')
 ON CONFLICT (slug) DO NOTHING;
 
 -- Internal helper inside non-exposed `private` schema (checks caller's own auth.uid() — zero probing!)

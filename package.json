@@ -1,7 +1,7 @@
 {
-  "name": "prosnobd",
+  "name": "posnobd",
   "version": "2.0.0",
-  "description": "prosnobd (www.prosnobd.com) — Mobile-First Bangladeshi Exam, Question Bank, Protected View-Only PDF, Live OMR Mock Test & Career Course Portal (Node.js + Supabase)",
+  "description": "posnobd (www.posnobd.com) — Mobile-First Bangladeshi Exam, Question Bank, Protected View-Only PDF, Live OMR Mock Test & Career Course Portal (Node.js + Supabase)",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
@@ -18,7 +18,7 @@
     "better-sqlite3": "^11.8.1"
   },
   "keywords": [
-    "prosnobd",
+    "posnobd",
     "bangladesh",
     "education",
     "bcs",

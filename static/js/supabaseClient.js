@@ -1,16 +1,16 @@
 /**
- * prosnobd Supabase Client Utility (@supabase/supabase-js v2)
+ * posnobd Supabase Client Utility (@supabase/supabase-js v2)
  *
  * Reads public credentials from the server-injected environment config:
- *   window.__PROSNOBD_ENV__.SUPABASE_URL
- *   window.__PROSNOBD_ENV__.SUPABASE_ANON_KEY
+ *   window.__POSNOBD_ENV__.SUPABASE_URL
+ *   window.__POSNOBD_ENV__.SUPABASE_ANON_KEY
  * (Populated securely from .env / OS environment variables by config.py —
  *  supports SUPABASE_URL / NEXT_PUBLIC_SUPABASE_URL / VITE_SUPABASE_URL.)
  *
  * NOTE: Never expose SUPABASE_SERVICE_ROLE_KEY in client-side JavaScript.
  */
 (function () {
-  const env = (typeof window !== "undefined" && window.__PROSNOBD_ENV__) || {};
+  const env = (typeof window !== "undefined" && window.__POSNOBD_ENV__) || {};
 
   const SUPABASE_URL =
     env.SUPABASE_URL ||
@@ -46,13 +46,13 @@
   function requireClient() {
     if (!supabaseClient) {
       throw new Error(
-        "Supabase is not configured yet. Add SUPABASE_URL and SUPABASE_ANON_KEY to your .env file and restart prosnobd."
+        "Supabase is not configured yet. Add SUPABASE_URL and SUPABASE_ANON_KEY to your .env file and restart posnobd."
       );
     }
     return supabaseClient;
   }
 
-  window.ProsnoSupabase = {
+  window.PosnoSupabase = {
     client: supabaseClient,
     bucket: PROTECTED_PDF_BUCKET,
 

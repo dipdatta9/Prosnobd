@@ -1,13 +1,13 @@
 "use strict";
 /**
- * Comprehensive End-to-End Verification Suite for prosnobd (Node.js)
+ * Comprehensive End-to-End Verification Suite for posnobd (Node.js)
  * Tests live HTTP server, SSR SEO/OG, 2x2 grids & BST rotation, zero-download PDF security,
  * Single-Device Lock + Admin approval, 30% Subscriber Mock Test Discount, Affiliate attribution
  * + anti-self-referral + refund commission reversal, RBAC unpublished Mock Tests, Permanent History,
  * Latest-Year-First PDF ordering, Private Course Video upload/streaming, Supabase schema/inquiries & Backups.
  */
-process.env.PROSNOBD_DISABLE_SUPABASE_SYNC = "1";
-process.env.PROSNOBD_NO_AUTOSTART = "1";
+process.env.POSNOBD_DISABLE_SUPABASE_SYNC = "1";
+process.env.POSNOBD_NO_AUTOSTART = "1";
 
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -92,10 +92,10 @@ async function runTests() {
       assert.equal(lst, 200);
       const rendered = ldata.page.rendered_html;
       if (lslug === "terms-and-conditions" || lslug === "privacy-policy") {
-        assert.ok(rendered.includes("prosnobd100.com"));
+        assert.ok(rendered.includes("posnobd100.com"));
         assert.ok(!rendered.includes("Helpline:") && !rendered.includes("+880 1700-000999"));
       } else {
-        assert.ok(rendered.includes("support@prosnobd.com"));
+        assert.ok(rendered.includes("support@posnobd.com"));
       }
       assert.ok(!rendered.includes("Dhaka"));
     }
@@ -164,18 +164,18 @@ async function runTests() {
     console.log("[PASS] 3. Direct .pdf URLs Blocked (403) & Guest Blocked from Payable PDFs (401)");
 
     // 4. Single-Device Lock + Admin Approval + Bangla-Digit Phone Login + Strict Payable PDF Paywall
-    const [stLa, , loginA] = await req("POST", "/api/auth/login", { identifier: "student@prosnobd.com", password: "Student@123" }, null, "DEV-A");
+    const [stLa, , loginA] = await req("POST", "/api/auth/login", { identifier: "student@posnobd.com", password: "Student@123" }, null, "DEV-A");
     assert.equal(stLa, 200);
     const tokA = loginA.token;
 
-    const [stLb, , loginB] = await req("POST", "/api/auth/login", { identifier: "student@prosnobd.com", password: "Student@123" }, null, "DEV-B");
+    const [stLb, , loginB] = await req("POST", "/api/auth/login", { identifier: "student@posnobd.com", password: "Student@123" }, null, "DEV-B");
     assert.equal(stLb, 423);
     assert.equal(loginB.code, "DEVICE_LOCKED");
     assert.equal(loginB.error, "This subscription is locked to another device. Submit a device-change request to continue.");
 
     assert.equal((await req("POST", "/api/device/request-change", { user_id: loginB.user_id, reason: "Upgraded phone" }, null, "DEV-B"))[0], 201);
 
-    const [stBadR, , badRole] = await req("POST", "/api/auth/login", { identifier: "admin@prosnobd.com", password: "Admin@123" }, null, "DEV-ADMIN");
+    const [stBadR, , badRole] = await req("POST", "/api/auth/login", { identifier: "admin@posnobd.com", password: "Admin@123" }, null, "DEV-ADMIN");
     assert.equal(stBadR, 401);
     assert.equal(badRole.error, "Invalid phone/email or password");
 
@@ -183,7 +183,7 @@ async function runTests() {
     assert.equal(stAdmPg, 200);
     assert.ok((admPgHdrs["x-robots-tag"] || "").includes("noindex") && admPgHtml.toString("utf8").includes("noindex, nofollow"));
 
-    const [stAdmL, admLHdrs, adm] = await req("POST", "/api/admin/login", { identifier: "admin@prosnobd.com", password: "Admin@123" }, null, "DEV-ADMIN");
+    const [stAdmL, admLHdrs, adm] = await req("POST", "/api/admin/login", { identifier: "admin@posnobd.com", password: "Admin@123" }, null, "DEV-ADMIN");
     assert.equal(stAdmL, 200);
     assert.ok((admLHdrs["set-cookie"] || "").includes("HttpOnly") && (admLHdrs["set-cookie"] || "").includes("SameSite=Strict"));
     const admTok = adm.token;
@@ -235,24 +235,24 @@ async function runTests() {
       200
     );
 
-    const [stQb, , qBcs] = await req("POST", "/api/checkout/quote", { item_type: "mock_package", item_key: "bcs", coupon_code: "PROSNO10" }, tokB, "DEV-B");
+    const [stQb, , qBcs] = await req("POST", "/api/checkout/quote", { item_type: "mock_package", item_key: "bcs", coupon_code: "POSNO10" }, tokB, "DEV-B");
     assert.equal(stQb, 200);
     assert.equal(qBcs.quote.subscriber_discount_applied, true);
     assert.equal(qBcs.quote.subscriber_discount, Math.round(399 * 0.3 * 100) / 100);
     assert.ok(qBcs.quote.affiliate_discount > 0);
     assert.equal(qBcs.quote.mandatory_notes[0], "This subscription is valid for 1 year.");
-    assert.equal(qBcs.quote.mandatory_notes[1], "Accessible by one device only. Changing to a new device requires permission from prosnobd.");
+    assert.equal(qBcs.quote.mandatory_notes[1], "Accessible by one device only. Changing to a new device requires permission from posnobd.");
 
     const [stPay, , payRes] = await req("POST", "/api/checkout/pay", {
-      item_type: "mock_package", item_key: "bcs", coupon_code: "PROSNO10", gateway: "bKash", terms_accepted: true,
+      item_type: "mock_package", item_key: "bcs", coupon_code: "POSNO10", gateway: "bKash", terms_accepted: true,
     }, tokB, "DEV-B");
     assert.equal(stPay, 200);
     assert.equal(payRes.ok, true);
     console.log(`[PASS] 5. Mock Packages + 30% Subscriber Discount + Affiliate Coupon (TrxID: ${payRes.receipt.trx_id})`);
 
     // 6. Anti-Self-Referral
-    const [, , affLogin] = await req("POST", "/api/auth/login", { identifier: "affiliate@prosnobd.com", password: "Affiliate@123" }, null, "DEV-AFF");
-    const [, , selfQ] = await req("POST", "/api/checkout/quote", { item_type: "course", item_key: "python", coupon_code: "PROSNO10" }, affLogin.token, "DEV-AFF");
+    const [, , affLogin] = await req("POST", "/api/auth/login", { identifier: "affiliate@posnobd.com", password: "Affiliate@123" }, null, "DEV-AFF");
+    const [, , selfQ] = await req("POST", "/api/checkout/quote", { item_type: "course", item_key: "python", coupon_code: "POSNO10" }, affLogin.token, "DEV-AFF");
     assert.equal(selfQ.quote.affiliate_id, null);
     assert.ok(selfQ.quote.affiliate_note.includes("Self-referral"));
     console.log("[PASS] 6. Affiliate Self-Referral Strictly Blocked");
@@ -261,7 +261,7 @@ async function runTests() {
     const [, , stuMocks] = await req("GET", "/api/mock-tests?category=bcs", null, tokB, "DEV-B");
     assert.ok(stuMocks.tests.every((m) => m.is_published === 1));
     assert.equal((await req("GET", "/api/mock-tests/bcs-admin-unpublished-draft/start", null, tokB, "DEV-B"))[0], 403);
-    const [, , edLogin] = await req("POST", "/api/admin/login", { identifier: "editor@prosnobd.com", password: "Editor@123" }, null, "DEV-ED");
+    const [, , edLogin] = await req("POST", "/api/admin/login", { identifier: "editor@posnobd.com", password: "Editor@123" }, null, "DEV-ED");
     const edTok = edLogin.token;
     assert.equal((await req("GET", "/api/mock-tests/bcs-admin-unpublished-draft/start", null, edTok, "DEV-ED"))[0], 200);
     const [stOmr, , subOmr] = await req("POST", "/api/mock-tests/bcs-live-model-test-1/submit", {
@@ -274,7 +274,7 @@ async function runTests() {
 
     // 8. 48-Hour Refund + Commission Reversal
     const [stPy, , pyPay] = await req("POST", "/api/checkout/pay", {
-      item_type: "course", item_key: "python", coupon_code: "PROSNO10", gateway: "Nagad", terms_accepted: true,
+      item_type: "course", item_key: "python", coupon_code: "POSNO10", gateway: "Nagad", terms_accepted: true,
     }, tokB, "DEV-B");
     assert.equal(stPy, 200);
     assert.equal(
@@ -291,10 +291,10 @@ async function runTests() {
 
     // 9. Global AdSlot Swap, Validity Update & Online Backup
     assert.equal(
-      (await req("PUT", "/api/admin/ads", { apply_globally: true, mode: "custom_banner", image_url: "/static/images/prosnobd-ad-banner.png", link_url: "/affiliate" }, admTok))[0],
+      (await req("PUT", "/api/admin/ads", { apply_globally: true, mode: "custom_banner", image_url: "/static/images/posnobd-ad-banner.png", link_url: "/affiliate" }, admTok))[0],
       200
     );
-    await req("PUT", "/api/admin/ads", { apply_globally: true, mode: "default_brand", image_url: "/static/images/prosnobd-ad-banner.png", link_url: "/others/courses" }, admTok);
+    await req("PUT", "/api/admin/ads", { apply_globally: true, mode: "default_brand", image_url: "/static/images/posnobd-ad-banner.png", link_url: "/others/courses" }, admTok);
 
     assert.equal((await req("PUT", "/api/admin/settings", { settings: { default_validity_days: "180" }, categories: [] }, admTok))[0], 200);
     const [, , qDyn] = await req("POST", "/api/checkout/quote", { item_type: "category_sub", item_key: "bank-job" }, tokB, "DEV-B");
@@ -308,10 +308,10 @@ async function runTests() {
 
     // 10 & 11. Main Admin Editor CRUD + Strict Isolation + Student Sign-Up + Admin 3-Attempt Lockout
     const [stEd2, , newEd] = await req("POST", "/api/admin/editors", {
-      full_name: "Hasan Mahmud (Editor)", email: "editor2@prosnobd.com", mobile: "01911223344", password: "EditorPass123",
+      full_name: "Hasan Mahmud (Editor)", email: "editor2@posnobd.com", mobile: "01911223344", password: "EditorPass123",
     }, admTok);
     assert.equal(stEd2, 201);
-    const [, , ed2L] = await req("POST", "/api/admin/login", { identifier: "editor2@prosnobd.com", password: "EditorPass123" }, null, "DEV-ED2");
+    const [, , ed2L] = await req("POST", "/api/admin/login", { identifier: "editor2@posnobd.com", password: "EditorPass123" }, null, "DEV-ED2");
     const ed2Tok = ed2L.token;
 
     const [stPost, , posted] = await req("POST", "/api/admin/documents", {
@@ -359,7 +359,7 @@ async function runTests() {
     for (let i = 0; i < 3; i++) {
       assert.equal((await req("POST", "/api/admin/login", { identifier: "01812345678", password: "StrongPassword8" }))[0], 401);
     }
-    const [stRl, rlHdrs] = await req("POST", "/api/admin/login", { identifier: "admin@prosnobd.com", password: "wrong" });
+    const [stRl, rlHdrs] = await req("POST", "/api/admin/login", { identifier: "admin@posnobd.com", password: "wrong" });
     assert.equal(stRl, 429);
     assert.ok("retry-after" in rlHdrs);
     console.log("[PASS] 10. Student Sign-Up (Bangla Phone Norm + Sanitization) & Admin 3-Attempt Rate Limiter");
@@ -529,7 +529,7 @@ async function runTests() {
 
     // Supabase & Contact Inquiry Checks
     const [, , homeHtml2] = await req("GET", "/");
-    assert.ok(homeHtml2.toString("utf8").includes("__PROSNOBD_ENV__") && !homeHtml2.toString("utf8").includes("SUPABASE_SERVICE_ROLE_KEY"));
+    assert.ok(homeHtml2.toString("utf8").includes("__POSNOBD_ENV__") && !homeHtml2.toString("utf8").includes("SUPABASE_SERVICE_ROLE_KEY"));
     assert.equal((await req("GET", "/api/admin/supabase-status", null, edTok, "DEV-ED"))[0], 403);
     const [stSb, , sbStat] = await req("GET", "/api/admin/supabase-status", null, admTok);
     assert.equal(stSb, 200);

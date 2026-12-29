@@ -1,6 +1,6 @@
 "use strict";
 /**
- * Business Logic Services for prosnobd (Node.js):
+ * Business Logic Services for posnobd (Node.js):
  * - Dynamic Settings, Validity Duration Formatting & Permanent Student History
  * - Deterministic 12:00 AM BST (UTC+6) Homepage 2x2 Daily Rotation with Admin Pin Override
  * - Strict Latest-Year-First PDF Serialization across all non-Others pages
@@ -669,7 +669,7 @@ function calculateCheckoutQuote(conn, user, itemType, itemKey, refCode = null, c
   if (affiliate) {
     if (user && affiliate.user_id === user.id) {
       affiliate = null;
-      affiliateNote = "Self-referral is strictly blocked under prosnobd Affiliate Rules.";
+      affiliateNote = "Self-referral is strictly blocked under posnobd Affiliate Rules.";
     } else {
       const dtype = affiliate.buyer_discount_type_override || settings.affiliate_buyer_discount_type || "percent";
       const dval = affiliate.buyer_discount_value_override != null
@@ -726,7 +726,7 @@ function calculateCheckoutQuote(conn, user, itemType, itemKey, refCode = null, c
     validity_label: validityLabel,
     mandatory_notes: [
       `This subscription is valid for ${validityLabel}.`,
-      "Accessible by one device only. Changing to a new device requires permission from prosnobd.",
+      "Accessible by one device only. Changing to a new device requires permission from posnobd.",
     ],
   }, null];
 }
@@ -856,7 +856,7 @@ function runExpiryReminders(conn) {
       sendNotification(
         conn, s.user_id, "email+sms", `${s.email || ""} / ${s.mobile}`, "expiry_reminder",
         `Subscription Expiring Soon — ${s.item_title}`,
-        `Dear ${s.full_name}, your subscription '${s.item_title}' expires on ${String(s.expires_at).slice(0, 10)}. Renew on www.prosnobd.com to continue uninterrupted access.`
+        `Dear ${s.full_name}, your subscription '${s.item_title}' expires on ${String(s.expires_at).slice(0, 10)}. Renew on www.posnobd.com to continue uninterrupted access.`
       );
       count += 1;
     }

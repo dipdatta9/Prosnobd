@@ -26,7 +26,7 @@ function generateValidPdf(filename, title, subtitle, category, questions) {
   for (let idx = 0; idx < Math.max(1, questions.length); idx += chunkSize) {
     const chunk = questions.slice(idx, idx + chunkSize);
     const lines = [
-      [18, 760, `PROSNOBD OFFICIAL QUESTION BANK - ${String(category || "").toUpperCase()}`],
+      [18, 760, `POSNOBD OFFICIAL QUESTION BANK - ${String(category || "").toUpperCase()}`],
       [14, 736, title],
       [10, 718, `${subtitle}  |  Page ${Math.floor(idx / chunkSize) + 1}  |  View-Only Protected Edition`],
       [10, 704, "--------------------------------------------------------------------------------------"],
@@ -43,7 +43,7 @@ function generateValidPdf(filename, title, subtitle, category, questions) {
       lines.push([10, y, `    >> Correct Answer: ${q.ans}  |  Note: ${q.exp}`]);
       y -= 26;
     });
-    lines.push([9, 42, "COPYRIGHT PROSNOBD (WWW.PROSNOBD.COM) - STRICTLY VIEW-ONLY. DOWNLOAD/PRINT PROHIBITED."]);
+    lines.push([9, 42, "COPYRIGHT POSNOBD (WWW.POSNOBD.COM) - STRICTLY VIEW-ONLY. DOWNLOAD/PRINT PROHIBITED."]);
     pagesText.push(lines);
   }
 
